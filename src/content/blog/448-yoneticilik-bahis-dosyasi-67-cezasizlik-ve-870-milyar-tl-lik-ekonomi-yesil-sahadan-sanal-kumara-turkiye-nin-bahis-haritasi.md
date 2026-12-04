@@ -150,7 +150,6 @@ YEDAM’a kumar nedeniyle yapılan başvurular 2022’de **3.006** iken 2023’t
 * **Kumara başlama yaşı:** Danışanların **yüzde 34,3’ü 18 yaşından önce**, **yüzde 42,8’i 18–25 yaş arasında**, yüzde 22,7’si ise 25 yaşından sonra ilk kez kumarla tanışmış; buna göre toplamın **yüzde 77,1’i 25 yaş ve öncesinde** kumara başlamış.
 * **Tetikleyici etkenler:** Danışanların **yüzde 57,4’ü** arkadaş çevresi, yüzde 20’si merak, yüzde 6,5’i boş zaman değerlendirme gerekçesiyle kumara başladığını belirtiyor.
 
-`==GRAFİK: YEDAM KUMAR DANIŞANLARININ YAŞ VE BAŞLAMA YAŞI DAĞILIMI (YATAY ÇUBUK GRAFİĞİ — X: YÜZDE PAY [%], Y: MEVCUT YAŞ GRUPLARI vs. İLK BAŞLAMA YAŞ GRUPLARI) ==`
 
 ## Disiplin kararları ile piyasa gerçekliği arasındaki makas
 
