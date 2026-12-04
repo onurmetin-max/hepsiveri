@@ -7,7 +7,7 @@ description: TFF’nin 30 Eylül’de PFDK’ya sevk ettiği 448 kulüp yönetic
   gerilerken kulüplerin formalarına yasal bahis markaları yerleşti; Spor Toto
   hasılatı 870 milyar TL’ye ulaştı ve kumar bağımlılığı YEDAM başvurularında ilk
   kez tütün ile maddeyi geçerek birinci sıraya çıktı.
-status: Taslak
+status: Yayında
 pubDate: 2026-12-06 10:00
 category: Veri Haberciliği
 author: Onur Metin
