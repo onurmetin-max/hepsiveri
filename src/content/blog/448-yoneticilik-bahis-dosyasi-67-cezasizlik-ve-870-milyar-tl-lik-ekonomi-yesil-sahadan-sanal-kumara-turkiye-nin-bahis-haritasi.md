@@ -6,13 +6,14 @@ description: TFF’nin 30 Eylül’de PFDK’ya sevk ettiği 448 kulüp yönetic
   dönemde futbolun Spor Toto hasılatından aldığı isim hakkı payı binde 5’e
   gerilerken kulüplerin formalarına yasal bahis markaları yerleşti; Spor Toto
   hasılatı 870 milyar TL’ye ulaştı ve kumar bağımlılığı YEDAM başvurularında ilk
-  kez tütün ile maddeyi geçerek birinci sıraya çıktı.
+  kez tütün ile yasaklı maddeyi geçerek birinci sıraya çıktı.
+heroImage: /uploads/bahis-tartismasi.jpg
 status: Yayında
-pubDate: 2026-12-06 10:00
+pubDate: 2026-12-05 10:00
 category: Veri Haberciliği
 author: Onur Metin
 ---
-**TFF’nin 30 Eylül’de PFDK’ya sevk ettiği 448 kulüp yöneticisi dosyası, 20 Ekim’de yüzde 67,2’lik bir cezasızlık oranıyla sonuçlandı. Aynı dönemde futbolun Spor Toto hasılatından aldığı isim hakkı payı binde 5’e gerilerken kulüplerin formalarına yasal bahis markaları yerleşti; Spor Toto hasılatı 870 milyar TL’ye ulaştı ve kumar bağımlılığı YEDAM başvurularında ilk kez tütün ile maddeyi geçerek birinci sıraya çıktı.**
+**TFF’nin 30 Eylül’de PFDK’ya sevk ettiği 448 kulüp yöneticisi dosyası, 20 Ekim’de yüzde 67,2’lik bir cezasızlık oranıyla sonuçlandı. Aynı dönemde futbolun Spor Toto hasılatından aldığı isim hakkı payı binde 5’e gerilerken kulüplerin formalarına yasal bahis markaları yerleşti; Spor Toto hasılatı 870 milyar TL’ye ulaştı ve kumar bağımlılığı YEDAM başvurularında ilk kez tütün ile yasaklı maddeyi geçerek birinci sıraya çıktı.**
 
 Türkiye Futbol Federasyonu (TFF), 2025–2026 döneminde Türk futbolunun tüm katmanlarını kapsayan arka arkaya bahis soruşturmaları yürüttü. Önce 2025 sonbaharında **152 aktif hakem** ve **1.024 futbolcu** (Süper Lig’den 27, 1. Lig’den 77, 2. Lig’den 282, 3. Lig’den 629 ve 9 profesyonel statülü oyuncu), ardından Ocak 2026’da **108 teknik sorumlu** ile **104 menajer** Profesyonel Futbol Disiplin Kurulu’na (PFDK) sevk edildi. Hakemlerin 149’una **8 ila 12 ay**, teknik sorumlu, antrenör ve gözlemcilerden oluşan 153 kişilik PFDK dosyasında ise (ceza tayinine yer olmadığı kararı verilen bir isim dışında) **45 gün ile 12 ay arasında** hak mahrumiyeti cezaları verildi.
 
@@ -83,7 +84,9 @@ TFF Disiplin Müfettişliği ise 301 cezasızlık kararını ve 45 günlük ceza
 | **Fenerbahçe** | Süper Lig | 3 | 0 | 3 | %0,0 |
 | **Toplam (38 kulüp)** | **Süper Lig + 1. Lig** | **448** | **147** | **301** | **%32,8** |
 
-<div class="flourish-embed flourish-chart" data-src="visualisation/31152887"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31152887/thumbnail" width="100%" alt="chart visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31152887"><a href="https://public.flourish.studio/visualisation/31152887/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31152887/visualisation.json?ref=embed-script</a></div>\\\`\\\`
+<div class="flourish-wrapper">
+<div class="flourish-embed flourish-chart" data-src="visualisation/31152887"></div>
+</div>
 
 ## "Binde 5" kıskacı ve sahadaki sponsorluk çelişkisi
 
@@ -116,58 +119,7 @@ Bu büyüme doğrudan merkezi bütçe gelirlerine de yansıdı: **Şans Oyunlar�
 | **2026** | — | 67,11 milyar TL *(hedef)* | — | Ocak–Haziran 2026 ŞOV tahsilatı: 38,4 mlr TL |
 | **2027** | — | ~104,0 milyar TL *(teklif)* | — | 2027 Bütçe Teklifi beklentisi |
 
-<div class="hepsiveri-html-embed">
-<figure id="yedam-basvuru-grafigi" style="margin:24px 0;padding:20px;border:1px solid #e2e8f0;border-radius:10px;background:#ffffff;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:14px;">
-    <div>
-      <div style="font-size:18px;font-weight:700;line-height:1.3;">Yedam kumar başvuruları (2022–2025)</div>
-      <div style="font-size:13px;color:#475569;margin-top:2px;">Dört yılda toplam %91,2 artış (3.006'dan 5.748'e)</div>
-    </div>
-    <div style="font-size:12px;color:#64748b;">Yıllık danışan sayısı</div>
-  </div>
 
-  <svg viewBox="0 0 640 280" width="100%" style="display:block;height:auto;overflow:visible;" role="img" aria-label="2022-2025 YEDAM kumar başvuruları çizgi grafiği">
-    <!-- Yatay kılavuz çizgileri ve Y ekseni -->
-    <line x1="64" y1="220" x2="608" y2="220" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="54" y="224" text-anchor="end" font-size="11" fill="#64748b">0</text>
-
-    <line x1="64" y1="168" x2="608" y2="168" stroke="#f1f5f9" stroke-width="1"/>
-    <text x="54" y="172" text-anchor="end" font-size="11" fill="#64748b">2.000</text>
-
-    <line x1="64" y1="116" x2="608" y2="116" stroke="#f1f5f9" stroke-width="1"/>
-    <text x="54" y="120" text-anchor="end" font-size="11" fill="#64748b">4.000</text>
-
-    <line x1="64" y1="64" x2="608" y2="64" stroke="#f1f5f9" stroke-width="1"/>
-    <text x="54" y="68" text-anchor="end" font-size="11" fill="#64748b">6.000</text>
-
-    <!-- Alan dolgu ve çizgi: y = 220 - (deger / 6000) * 156 -->
-    <!-- 2022: 3006 -> y=141.84 | 2023: 3552 -> y=127.65 | 2024: 4798 -> y=95.25 | 2025: 5748 -> y=70.55 -->
-    <polygon points="110,220 110,141.8 265,127.7 420,95.3 575,70.6 575,220" fill="#dbeafe" opacity="0.55"/>
-    <polyline fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="110,141.8 265,127.7 420,95.3 575,70.6"/>
-
-    <!-- Noktalar, etiketler ve X ekseni -->
-    <circle cx="110" cy="141.8" r="5" fill="#1d4ed8"/>
-    <text x="110" y="130" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">3.006</text>
-    <text x="110" y="242" text-anchor="middle" font-size="12" fill="#334155">2022</text>
-
-    <circle cx="265" cy="127.7" r="5" fill="#1d4ed8"/>
-    <text x="265" y="116" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">3.552</text>
-    <text x="265" y="242" text-anchor="middle" font-size="12" fill="#334155">2023</text>
-
-    <circle cx="420" cy="95.3" r="5" fill="#1d4ed8"/>
-    <text x="420" y="84" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">4.798</text>
-    <text x="420" y="242" text-anchor="middle" font-size="12" fill="#334155">2024</text>
-
-    <circle cx="575" cy="70.6" r="5.5" fill="#0f172a"/>
-    <text x="575" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">5.748</text>
-    <text x="575" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">2025</text>
-  </svg>
-
-  <figcaption style="margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;font-size:12px;color:#64748b;">
-    Kaynak: YEDAM başvuru verileri (2022–2025). Y ekseni 0'dan başlatılmıştır.
-  </figcaption>
-</figure>
-</div>
 
 ## Yasa dışı bahis ağı: 2,63 trilyon TL’lik işlem hacmi, 548 bin engelli site
 
@@ -193,206 +145,6 @@ Kayıtlı pazar 870 milyar TL’ye dayanırken, yasa dışı bahis ve sanal kuma
 Ekonomik ve adli tablonun toplumsal karşılığı ise **Yeşilay Danışmanlık Merkezi (YEDAM)** kayıtlarında görülüyor. Yeşilay Genel Başkanı Doç. Dr. Mehmet Dinç’in 2026 ortasında paylaştığı verilere göre, geçmiş yıllarda tütün ve madde bağımlılığının gerisinde kalan **kumar bağımlılığı, tarihinde ilk kez diğer tüm bağımlılık türlerini geçerek 81 ildeki 105 YEDAM merkezine yapılan başvurularda birinci sıraya yükseldi.**
 
 YEDAM’a kumar nedeniyle yapılan başvurular 2022’de **3.006** iken 2023’te **3.552**’ye, 2024’te **4.798**’e ve 2025’te **5.748**’e çıktı. Başvuruların yaş ve başlama profili ise riskin tam olarak çalışma çağındaki genç nüfusa oturduğunu gösteriyor:
-
-<div class="hepsiveri-html-embed">
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YEDAM kumar başvuruları (2022–2025)</title>
-  <style>
-    .yedam-card {
-      max-width: 720px;
-      margin: 24px auto;
-      padding: 24px;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      background: #ffffff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: #0f172a;
-      box-sizing: border-box;
-    }
-    .yedam-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .yedam-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .yedam-subtitle {
-      margin: 4px 0 0 0;
-      font-size: 13.5px;
-      color: #475569;
-    }
-    .yedam-badge {
-      padding: 6px 10px;
-      border-radius: 6px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-size: 12.5px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-    .yedam-chart-wrap {
-      position: relative;
-      width: 100%;
-    }
-    .yedam-svg {
-      display: block;
-      width: 100%;
-      height: auto;
-      overflow: visible;
-    }
-    .yedam-point {
-      cursor: pointer;
-      transition: r 0.15s ease;
-    }
-    .yedam-point:hover {
-      r: 7.5;
-    }
-    .yedam-tooltip {
-      position: absolute;
-      pointer-events: none;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 8px 11px;
-      border-radius: 6px;
-      font-size: 12px;
-      line-height: 1.4;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-      opacity: 0;
-      transform: translate(-50%, -115%);
-      transition: opacity 0.15s ease;
-      white-space: nowrap;
-    }
-    .yedam-footer {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #f1f5f9;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: #64748b;
-    }
-  </style>
-</head>
-<body>
-
-  <figure class="yedam-card" id="yedamChartCard">
-    <div class="yedam-header">
-      <div>
-        <h2 class="yedam-title">YEDAM kumar başvuruları (2022–2025)</h2>
-        <p class="yedam-subtitle">Yıllık danışan sayısı dört yılda 3.006'dan 5.748'e yükseldi.</p>
-</div>
-
-
-
-```
-  <span class="yedam-badge">4 yıllık değişim: +%91,2</span>
-</div>
-
-<div class="yedam-chart-wrap" id="yedamChartWrap">
-  <svg class="yedam-svg" viewBox="0 0 640 280" role="img" aria-label="2022-2025 YEDAM kumar başvuruları çizgi grafiği">
-    <defs>
-      <linearGradient id="yedamAreaGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1d4ed8" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.01"/>
-      </linearGradient>
-    </defs>
-
-    <!-- Y ekseni ve kılavuz çizgileri (0 - 6.000) -->
-    <line x1="64" y1="220" x2="608" y2="220" stroke="#cbd5e1" stroke-width="1"/>
-    <text x="54" y="224" text-anchor="end" font-size="11" fill="#64748b">0</text>
-
-    <line x1="64" y1="168" x2="608" y2="168" stroke="#f1f5f9" stroke-width="1"/>
-    <text x="54" y="172" text-anchor="end" font-size="11" fill="#64748b">2.000</text>
-
-    <line x1="64" y1="116" x2="608" y2="116" stroke="#f1f5f9" stroke-width="1"/>
-    <text x="54" y="120" text-anchor="end" font-size="11" fill="#64748b">4.000</text>
-
-    <line x1="64" y1="64" x2="608" y2="64" stroke="#f1f5f9" stroke-width="1"/>
-    <text x="54" y="68" text-anchor="end" font-size="11" fill="#64748b">6.000</text>
-
-    <!-- Alan dolgusu ve çizgi -->
-    <polygon points="110,220 110,141.8 265,127.7 420,95.3 575,70.6 575,220" fill="url(#yedamAreaGrad)"/>
-    <polyline fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="110,141.8 265,127.7 420,95.3 575,70.6"/>
-
-    <!-- Veri noktaları -->
-    <g>
-      <circle class="yedam-point" cx="110" cy="141.8" r="5.5" fill="#1d4ed8" data-year="2022" data-val="3.006" data-diff="Baz yıl"/>
-      <text x="110" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">3.006</text>
-      <text x="110" y="242" text-anchor="middle" font-size="12" fill="#334155">2022</text>
-    </g>
-
-    <g>
-      <circle class="yedam-point" cx="265" cy="127.7" r="5.5" fill="#1d4ed8" data-year="2023" data-val="3.552" data-diff="+546 (+%18,2)"/>
-      <text x="265" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">3.552</text>
-      <text x="265" y="242" text-anchor="middle" font-size="12" fill="#334155">2023</text>
-    </g>
-
-    <g>
-      <circle class="yedam-point" cx="420" cy="95.3" r="5.5" fill="#1d4ed8" data-year="2024" data-val="4.798" data-diff="+1.246 (+%35,1)"/>
-      <text x="420" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">4.798</text>
-      <text x="420" y="242" text-anchor="middle" font-size="12" fill="#334155">2024</text>
-    </g>
-
-    <g>
-      <circle class="yedam-point" cx="575" cy="70.6" r="6" fill="#0f172a" data-year="2025" data-val="5.748" data-diff="+950 (+%19,8)"/>
-      <text x="575" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">5.748</text>
-      <text x="575" y="242" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">2025</text>
-    </g>
-  </svg>
-  <div class="yedam-tooltip" id="yedamTooltip"></div>
-</div>
-
-<figcaption class="yedam-footer">
-  <span>Kaynak: YEDAM yıllık danışan verileri (2022–2025)</span>
-  <span>Not: Y ekseni 0'dan başlatılmıştır.</span>
-</figcaption>
-```
-
-  </figure>
-
-  <script>
-    (function () {
-      const wrap = document.getElementById('yedamChartWrap');
-      const tooltip = document.getElementById('yedamTooltip');
-      const points = wrap.querySelectorAll('.yedam-point');
-
-      points.forEach(pt => {
-        pt.addEventListener('mouseenter', () => {
-          const year = pt.getAttribute('data-year');
-          const val = pt.getAttribute('data-val');
-          const diff = pt.getAttribute('data-diff');
-          tooltip.innerHTML = `<strong>${year}</strong>: ${val} başvuru<br><span style="color:#93c5fd;">Önceki yıla göre: ${diff}</span>`;
-          tooltip.style.opacity = '1';
-
-          const rect = pt.getBoundingClientRect();
-          const wrapRect = wrap.getBoundingClientRect();
-          tooltip.style.left = (rect.left - wrapRect.left + rect.width / 2) + 'px';
-          tooltip.style.top = (rect.top - wrapRect.top) + 'px';
-        });
-
-        pt.addEventListener('mouseleave', () => {
-          tooltip.style.opacity = '0';
-        });
-      });
-    })();
-  </script>
-
-</body>
-</html>
-</div>
 
 * **Başvuranların yaş dağılımı:** Yüzde **43,4’ü 30–40 yaş**, yüzde **36,7’si 20–30 yaş**, yüzde **15,4’ü 40–50 yaş** aralığında; 20 yaş altı yüzde 1,1, 50 yaş ve üzeri ise yüzde 3’ün altında. Yani her 5 danışanın 4’ü (**%80,1**) 20 ile 40 yaş arasında.
 * **Kumara başlama yaşı:** Danışanların **yüzde 34,3’ü 18 yaşından önce**, **yüzde 42,8’i 18–25 yaş arasında**, yüzde 22,7’si ise 25 yaşından sonra ilk kez kumarla tanışmış; buna göre toplamın **yüzde 77,1’i 25 yaş ve öncesinde** kumara başlamış.
