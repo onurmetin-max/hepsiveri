@@ -119,8 +119,6 @@ Bu büyüme doğrudan merkezi bütçe gelirlerine de yansıdı: **Şans Oyunlar�
 | **2026** | — | 67,11 milyar TL *(hedef)* | — | Ocak–Haziran 2026 ŞOV tahsilatı: 38,4 mlr TL |
 | **2027** | — | ~104,0 milyar TL *(teklif)* | — | 2027 Bütçe Teklifi beklentisi |
 
-
-
 ## Yasa dışı bahis ağı: 2,63 trilyon TL’lik işlem hacmi, 548 bin engelli site
 
 Kayıtlı pazar 870 milyar TL’ye dayanırken, yasa dışı bahis ve sanal kumar ağlarının boyutunu spekülatif ciro tahminleri yerine yargı, MASAK, İçişleri ve BTK’nın doğrudan ölçtüğü müdahale verileri ortaya koyuyor:
@@ -144,12 +142,333 @@ Kayıtlı pazar 870 milyar TL’ye dayanırken, yasa dışı bahis ve sanal kuma
 
 Ekonomik ve adli tablonun toplumsal karşılığı ise **Yeşilay Danışmanlık Merkezi (YEDAM)** kayıtlarında görülüyor. Yeşilay Genel Başkanı Doç. Dr. Mehmet Dinç’in 2026 ortasında paylaştığı verilere göre, geçmiş yıllarda tütün ve madde bağımlılığının gerisinde kalan **kumar bağımlılığı, tarihinde ilk kez diğer tüm bağımlılık türlerini geçerek 81 ildeki 105 YEDAM merkezine yapılan başvurularda birinci sıraya yükseldi.**
 
+<div class="hepsiveri-html-embed">
+<div class="hv-yedam-chart">
+  <style>
+    .hv-yedam-chart {
+      --hv-green: #1f9a77;
+      --hv-green-soft: rgba(31, 154, 119, 0.12);
+      --hv-amber: #d97706;
+      --hv-amber-soft: rgba(217, 119, 6, 0.12);
+      --hv-red: #dc2626;
+      --hv-ink: #0f172a;
+      --hv-muted: #64748b;
+      --hv-border: #e2e8f0;
+      --hv-surface: #ffffff;
+      --hv-track: #f1f5f9;
+      background: var(--hv-surface);
+      border: 1px solid var(--hv-border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      color: var(--hv-ink);
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    .hv-yedam-chart *, .hv-yedam-chart *::before, .hv-yedam-chart *::after {
+      box-sizing: border-box;
+    }
+    .hv-yedam-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--hv-border);
+      margin-bottom: 1.25rem;
+    }
+    .hv-yedam-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--hv-green);
+      background: var(--hv-green-soft);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+    .hv-yedam-title {
+      margin: 0 0 0.25rem 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--hv-ink);
+    }
+    .hv-yedam-sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--hv-muted);
+      line-height: 1.45;
+    }
+    .hv-yedam-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .hv-yedam-kpi {
+      background: var(--hv-track);
+      border: 1px solid var(--hv-border);
+      border-radius: 10px;
+      padding: 0.75rem 0.9rem;
+    }
+    .hv-yedam-kpi-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--hv-ink);
+    }
+    .hv-yedam-kpi-val--green { color: var(--hv-green); }
+    .hv-yedam-kpi-val--red { color: var(--hv-red); }
+    .hv-yedam-kpi-lbl {
+      margin-top: 0.25rem;
+      font-size: 0.76rem;
+      color: var(--hv-muted);
+      line-height: 1.35;
+    }
+    .hv-yedam-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+    .hv-yedam-panel {
+      border: 1px solid var(--hv-border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      background: #fff;
+      min-width: 0;
+    }
+    .hv-yedam-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .hv-yedam-panel-title {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--hv-ink);
+    }
+    .hv-yedam-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      background: var(--hv-green-soft);
+      color: var(--hv-green);
+    }
+    .hv-yedam-badge--amber {
+      background: var(--hv-amber-soft);
+      color: var(--hv-amber);
+    }
+    .hv-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .hv-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.81rem;
+      margin-bottom: 0.25rem;
+      gap: 0.5rem;
+    }
+    .hv-bar-label { color: var(--hv-ink); font-weight: 600; }
+    .hv-bar-label--muted { color: var(--hv-muted); font-weight: 500; }
+    .hv-bar-val { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--hv-ink); }
+    .hv-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--hv-track);
+      overflow: hidden;
+    }
+    .hv-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--hv-green);
+    }
+    .hv-bar-fill--red { background: var(--hv-red); }
+    .hv-bar-fill--amber { background: var(--hv-amber); }
+    .hv-bar-fill--slate { background: #94a3b8; }
+    .hv-panel-note {
+      margin: 0.75rem 0 0 0;
+      font-size: 0.74rem;
+      color: var(--hv-muted);
+      line-height: 1.4;
+    }
+    .hv-yedam-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hv-yedam-foot {
+      margin-top: 1.1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--hv-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--hv-muted);
+    }
+    @media (max-width: 680px) {
+      .hv-yedam-chart { padding: 1rem; }
+      .hv-yedam-kpis { grid-template-columns: 1fr; gap: 0.5rem; }
+      .hv-yedam-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <div class="hv-yedam-head">
+    <div>
+      <span class="hv-yedam-kicker">Yeşilay / YEDAM Verileri</span>
+      <h3 class="hv-yedam-title">YEDAM’a kumar başvuruları 4 yılda %91,2 arttı</h3>
+      <p class="hv-yedam-sub">2022–2025 yıllık başvuru sayıları ile danışanların yaş, ilk başlama yaşı ve tetikleyici etken profili</p>
+    </div>
+  </div>
+  <div class="hv-yedam-kpis">
+    <div class="hv-yedam-kpi">
+      <div class="hv-yedam-kpi-val hv-yedam-kpi-val--red">5.748</div>
+      <div class="hv-yedam-kpi-lbl">2025 başvuru sayısı (2022’ye göre +%91,2)</div>
+    </div>
+    <div class="hv-yedam-kpi">
+      <div class="hv-yedam-kpi-val hv-yedam-kpi-val--green">%80,1</div>
+      <div class="hv-yedam-kpi-lbl">20–40 yaş aralığında (5 danışandan 4’ü)</div>
+    </div>
+    <div class="hv-yedam-kpi">
+      <div class="hv-yedam-kpi-val">%77,1</div>
+      <div class="hv-yedam-kpi-lbl">25 yaş ve öncesinde ilk kez kumarla tanıştı</div>
+    </div>
+  </div>
+  <div class="hv-yedam-grid">
+    <div class="hv-yedam-panel">
+      <div class="hv-yedam-panel-head">
+        <h4 class="hv-yedam-panel-title">Yıllara göre kumar başvuruları</h4>
+        <span class="hv-yedam-badge">2022–2025</span>
+      </div>
+      <svg class="hv-yedam-svg" viewBox="0 0 380 215" role="img" aria-label="2022'den 2025'e YEDAM kumar bağımlılığı başvuru artışı">
+        <line x1="46" y1="168" x2="362" y2="168" stroke="#cbd5e1" stroke-width="1" />
+        <line x1="46" y1="122" x2="362" y2="122" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="46" y1="76" x2="362" y2="76" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+        <line x1="46" y1="30" x2="362" y2="30" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3" />
+        <text x="40" y="172" text-anchor="end" fill="#64748b" font-size="11">0</text>
+        <text x="40" y="126" text-anchor="end" fill="#64748b" font-size="11">2.000</text>
+        <text x="40" y="80" text-anchor="end" fill="#64748b" font-size="11">4.000</text>
+        <text x="40" y="34" text-anchor="end" fill="#64748b" font-size="11">6.000</text>
+        <rect x="64" y="98.9" width="46" height="69.1" rx="5" fill="#99d6c3" />
+        <text x="87" y="91" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">3.006</text>
+        <text x="87" y="186" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">2022</text>
+        <rect x="142" y="86.3" width="46" height="81.7" rx="5" fill="#5ec2a4" />
+        <text x="165" y="78" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">3.552</text>
+        <text x="165" y="186" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">2023</text>
+        <text x="165" y="202" text-anchor="middle" fill="#64748b" font-size="11">+%18,2</text>
+        <rect x="220" y="57.6" width="46" height="110.4" rx="5" fill="#1f9a77" />
+        <text x="243" y="49" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">4.798</text>
+        <text x="243" y="186" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="600">2024</text>
+        <text x="243" y="202" text-anchor="middle" fill="#64748b" font-size="11">+%35,1</text>
+        <rect x="298" y="35.8" width="46" height="132.2" rx="5" fill="#dc2626" />
+        <text x="321" y="27" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="800">5.748</text>
+        <text x="321" y="186" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">2025</text>
+        <text x="321" y="202" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">+%19,8</text>
+        <polyline points="87,98.9 165,86.3 243,57.6 321,35.8" fill="none" stroke="#0f172a" stroke-width="1.75" stroke-dasharray="4 3" opacity="0.6" />
+        <circle cx="87" cy="98.9" r="3" fill="#0f172a" />
+        <circle cx="165" cy="86.3" r="3" fill="#0f172a" />
+        <circle cx="243" cy="57.6" r="3" fill="#0f172a" />
+        <circle cx="321" cy="35.8" r="4" fill="#dc2626" stroke="#fff" stroke-width="1.5" />
+      </svg>
+    </div>
+    <div class="hv-yedam-panel">
+      <div class="hv-yedam-panel-head">
+        <h4 class="hv-yedam-panel-title">Başvuranların yaş dağılımı</h4>
+        <span class="hv-yedam-badge">20–40 yaş: %80,1</span>
+      </div>
+      <div class="hv-bar-list">
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label">30–40 yaş</span><span class="hv-bar-val">%43,4</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill hv-bar-fill--red" style="width: 43.4%;"></div></div>
+        </div>
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label">20–30 yaş</span><span class="hv-bar-val">%36,7</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill" style="width: 36.7%;"></div></div>
+        </div>
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label hv-bar-label--muted">40–50 yaş</span><span class="hv-bar-val">%15,4</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill hv-bar-fill--slate" style="width: 15.4%;"></div></div>
+        </div>
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label hv-bar-label--muted">50 yaş ve üzeri</span><span class="hv-bar-val">&lt;%3</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill hv-bar-fill--slate" style="width: 3%;"></div></div>
+        </div>
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label hv-bar-label--muted">20 yaş altı</span><span class="hv-bar-val">%1,1</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill hv-bar-fill--slate" style="width: 1.1%;"></div></div>
+        </div>
+      </div>
+      <p class="hv-panel-note">YEDAM’a başvuran her 5 danışandan 4’ü aktif çalışma çağındaki 20–40 yaş grubunda.</p>
+    </div>
+    <div class="hv-yedam-panel">
+      <div class="hv-yedam-panel-head">
+        <h4 class="hv-yedam-panel-title">İlk kumara başlama yaşı</h4>
+        <span class="hv-yedam-badge hv-yedam-badge--amber">≤25 yaş: %77,1</span>
+      </div>
+      <div class="hv-bar-list">
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label">18–25 yaş arası</span><span class="hv-bar-val">%42,8</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill" style="width: 42.8%;"></div></div>
+        </div>
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label">18 yaşından önce</span><span class="hv-bar-val">%34,3</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill hv-bar-fill--amber" style="width: 34.3%;"></div></div>
+        </div>
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label hv-bar-label--muted">25 yaşından sonra</span><span class="hv-bar-val">%22,7</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill hv-bar-fill--slate" style="width: 22.7%;"></div></div>
+        </div>
+      </div>
+      <p class="hv-panel-note">Danışanların yaklaşık üçte biri (%34,3) reşit olmadan önce kumarla tanışmış.</p>
+    </div>
+    <div class="hv-yedam-panel">
+      <div class="hv-yedam-panel-head">
+        <h4 class="hv-yedam-panel-title">Tetikleyici etkenler</h4>
+        <span class="hv-yedam-badge">İlk 3 neden</span>
+      </div>
+      <div class="hv-bar-list">
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label">Arkadaş çevresi</span><span class="hv-bar-val">%57,4</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill" style="width: 57.4%;"></div></div>
+        </div>
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label">Merak</span><span class="hv-bar-val">%20,0</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill hv-bar-fill--amber" style="width: 20%;"></div></div>
+        </div>
+        <div>
+          <div class="hv-bar-meta"><span class="hv-bar-label hv-bar-label--muted">Boş zaman değerlendirme</span><span class="hv-bar-val">%6,5</span></div>
+          <div class="hv-bar-track"><div class="hv-bar-fill hv-bar-fill--slate" style="width: 6.5%;"></div></div>
+        </div>
+      </div>
+      <p class="hv-panel-note">Paylaşılan üç temel tetikleyici toplamın %83,9’unu oluşturuyor (kalan %16,1 diğer nedenler).</p>
+    </div>
+  </div>
+  <div class="hv-yedam-foot">
+    <span>Kaynak: Yeşilay Danışmanlık Merkezi (YEDAM)</span>
+    <span>Grafik: HepsiVeri</span>
+  </div>
+</div>
+</div>
+
 YEDAM’a kumar nedeniyle yapılan başvurular 2022’de **3.006** iken 2023’te **3.552**’ye, 2024’te **4.798**’e ve 2025’te **5.748**’e çıktı. Başvuruların yaş ve başlama profili ise riskin tam olarak çalışma çağındaki genç nüfusa oturduğunu gösteriyor:
 
 * **Başvuranların yaş dağılımı:** Yüzde **43,4’ü 30–40 yaş**, yüzde **36,7’si 20–30 yaş**, yüzde **15,4’ü 40–50 yaş** aralığında; 20 yaş altı yüzde 1,1, 50 yaş ve üzeri ise yüzde 3’ün altında. Yani her 5 danışanın 4’ü (**%80,1**) 20 ile 40 yaş arasında.
 * **Kumara başlama yaşı:** Danışanların **yüzde 34,3’ü 18 yaşından önce**, **yüzde 42,8’i 18–25 yaş arasında**, yüzde 22,7’si ise 25 yaşından sonra ilk kez kumarla tanışmış; buna göre toplamın **yüzde 77,1’i 25 yaş ve öncesinde** kumara başlamış.
 * **Tetikleyici etkenler:** Danışanların **yüzde 57,4’ü** arkadaş çevresi, yüzde 20’si merak, yüzde 6,5’i boş zaman değerlendirme gerekçesiyle kumara başladığını belirtiyor.
-
 
 ## Disiplin kararları ile piyasa gerçekliği arasındaki makas
 
