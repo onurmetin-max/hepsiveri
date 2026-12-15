@@ -1,13 +1,13 @@
 ---
 title: Dört gazeteden biri eksildi, ortalama gazeteci maaşı yoksulluk sınırının
   yarısına bile ulaşamadı
-description: "**Son üç yılda resmî ilan yayımlayan gazete sayısı 855'ten 650'ye,
-  bu gazetelerde çalışanların sayısı ise tek yılda yüzde 13,9 düşüşle 3.714'e
+description: Son üç yılda resmî ilan yayımlayan gazete sayısı 855'ten 650'ye, bu
+  gazetelerde çalışanların sayısı ise tek yılda yüzde 13,9 düşüşle 3.714'e
   geriledi. Basın, yayın ve gazetecilik işkolundaki 92 bin kayıtlı çalışanın
   yalnızca yüzde 17,9'unda göreve bağlı basın kartı, yüzde 13,3'ünde sendika
   üyeliği bulunuyor. Kapanmalar, kayyım atamaları ve enflasyonun gerisinde kalan
-  ücretler gazeteciliği dar bir ekonomik alana sıkıştırdı.**"
-status: Yayında
+  ücretler gazeteciliği dar bir ekonomik alana sıkıştırdı.
+status: Taslak
 pubDate: 2026-12-14 10:00
 category: Veri Haberciliği
 author: Onur Metin
