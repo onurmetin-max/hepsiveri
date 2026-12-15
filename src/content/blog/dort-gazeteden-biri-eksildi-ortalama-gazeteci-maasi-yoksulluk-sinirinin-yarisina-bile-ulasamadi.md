@@ -12,10 +12,6 @@ pubDate: 2026-12-14 10:00
 category: Veri Haberciliği
 author: Onur Metin
 ---
-# Dört gazeteden biri eksildi, ortalama gazeteci maaşı yoksulluk sınırının yarısına bile ulaşamadı
-
-**Son üç yılda resmî ilan yayımlayan gazete sayısı 855'ten 650'ye, bu gazetelerde çalışanların sayısı ise tek yılda yüzde 13,9 düşüşle 3.714'e geriledi. Basın, yayın ve gazetecilik işkolundaki 92 bin kayıtlı çalışanın yalnızca yüzde 17,9'unda göreve bağlı basın kartı, yüzde 13,3'ünde sendika üyeliği bulunuyor. Kapanmalar, kayyım atamaları ve enflasyonun gerisinde kalan ücretler gazeteciliği dar bir ekonomik alana sıkıştırdı.**
-
 Hepsiveri | 15 Aralık 2026
 
 Türkiye'de gazetecilik bugün yalnızca haber takibi ya da yargı süreçleriyle değil, ölçülebilir bir ekonomik daralmayla sınanıyor. Resmî ilan alan gazetelerin sayısı hızla azalırken, bu gazetelerdeki kayıtlı istihdam tek yılda yüzde 13,9 küçüldü. İnternet haber sitelerindeki sınırlı kadro artışı yazılı basındaki kaybı telafi etmeye yetmedi. Sektörde çalışan gazetecilerin önemli bir bölümü ise basın kartı engelleri, düşük sendikalaşma ve yoksulluk sınırının yarısına dahi ulaşamayan ücretlerle karşı karşıya.
