@@ -112,6 +112,10 @@ Gazetecinin sahada haber yapabilmesi için kritik önem taşıyan basın kartlar
 
 *Kaynak: Cumhurbaşkanlığı İletişim Başkanlığı Basın ve Yayın Dairesi Başkanlığı'nın CİMER yanıtı (aktaran: İleri Gazetesi, Ekim 2025).*
 
+<div class="flourish-wrapper">
+<div class="flourish-embed flourish-chart" data-src="visualisation/31257756"></div>
+</div>
+
 Bu dağılım sektördeki istihdam verileriyle yan yana konulduğunda iki önemli sonuç görülüyor:
 
 1. Çalışma ve Sosyal Güvenlik Bakanlığı'nın Temmuz 2026 tebliğine göre, gazetecilerin yanı sıra matbaa, baskı, grafik-tasarım, ambalaj ve yayınevi işçilerini de kapsayan 08 No'lu "Basın, Yayın ve Gazetecilik" işkolunda **92.061** kayıtlı çalışan bulunuyor. Aktif medya çalışanlarına verilen **16.486** göreve bağlı basın kartı, bu geniş işkolundaki kayıtlı çalışanların **yüzde 17,9**'una karşılık geliyor (BİK üzerinden resmî ilan alan gazete ve haber sitelerindeki 7.404 kişilik kadronun yanı sıra televizyon, radyo, ajans ve kurumsal iletişim çalışanları da basın kartı başvuru havuzunda yer alıyor).
@@ -146,6 +150,10 @@ Ocak 2025 tebliğinde **96.711** olan işkolundaki toplam kayıtlı işçi sayı
 
 *Kaynak: Çalışma ve Sosyal Güvenlik Bakanlığı, 17 Ocak 2026 (Sayı: 33140) ve 28 Temmuz 2026 (Sayı: 33323) tarihli Resmî Gazete Tebliğleri.*
 
+<div class="flourish-wrapper">
+<div class="flourish-embed flourish-chart" data-src="visualisation/31257757"></div>
+</div>
+
 ## Ortalama gazeteci maaşı dokuz ayda yüzde 5,9 arttı, yoksulluk sınırının yarısına ulaşamadı
 
 Örgütsüzlük doğrudan ücretlere yansıyor. DİSK Basın-İş'in 2025 içinde iki dönem hâlinde yürüttüğü **Basın Çalışanları Taban Ücret Araştırması** *(beyana dayalı saha anketi)*, gazeteci maaşlarının aynı dönemdeki enflasyon ve geçim eşikleri karşısında hızla eridiğini gösteriyor:
@@ -167,6 +175,10 @@ Dönem kayması yaratmamak için Aralık 2025 anketindeki **42.000 TL**'lik orta
 | Dört kişilik ailenin yoksulluk sınırı (TÜRK-İŞ) | 98.188 | 128.690 |
 
 *Kaynak: Resmî 2025 ve 2026 net asgari ücretleri, DİSK Basın-İş Aralık 2025 Taban Ücret Araştırması (ANKA / Nefes, 10 Ocak 2026) ve TÜRK-İŞ Aralık 2025 ile Kasım 2026 Açlık ve Yoksulluk Sınırı Araştırmaları (Kasım 2026 tutarları en yakın TL'ye yuvarlanmıştır).*
+
+<div class="flourish-wrapper">
+<div class="flourish-embed flourish-chart" data-src="visualisation/31257761"></div>
+</div>
 
 ## Kapanmalar ve kayyım dalgası: İki yılda yüzlerce gazeteci işsiz kaldı
 
@@ -191,6 +203,10 @@ BİA Medya Gözlem'in dört çeyreklik "Düzenlemeler, tepkiler, dayanışma, i�
 | 17 Kasım 2026 | Sözcü TV ve sozcu.com.tr | Mega Ajans'a TMSF kayyımı *(basılı gazeteler hariç)* | En az 5 ekran yüzü istifa etti: İ. Küçükkaya, İ. Saymaz, Ö. Gürses, E. Açıkel, S. Toluay Ilgaz *(Cumhuriyet / Diken)* |
 
 *Kaynak: BİA Medya Gözlem Raporları (2025 Q4 - 2026 Q3), TGS, TGC, DİSK Basın-İş ve ilgili haber kaynakları.*
+
+<div class="flourish-wrapper">
+<div class="flourish-embed flourish-chart" data-src="visualisation/31257763"></div>
+</div>
 
 ## Meclis'e sorulan sorular yanıtsız ya da sayısız kaldı
 
