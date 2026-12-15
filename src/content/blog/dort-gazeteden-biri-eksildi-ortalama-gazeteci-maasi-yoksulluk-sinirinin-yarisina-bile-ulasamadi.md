@@ -7,7 +7,7 @@ description: Son üç yılda resmî ilan yayımlayan gazete sayısı 855'ten 650
   yalnızca yüzde 17,9'unda göreve bağlı basın kartı, yüzde 13,3'ünde sendika
   üyeliği bulunuyor. Kapanmalar, kayyım atamaları ve enflasyonun gerisinde kalan
   ücretler gazeteciliği dar bir ekonomik alana sıkıştırdı.
-status: Taslak
+status: Yayında
 pubDate: 2026-12-16 10:00
 category: Veri Haberciliği
 author: Onur Metin
