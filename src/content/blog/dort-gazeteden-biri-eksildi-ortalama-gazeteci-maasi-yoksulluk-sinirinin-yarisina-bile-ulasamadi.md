@@ -8,7 +8,7 @@ description: Son üç yılda resmî ilan yayımlayan gazete sayısı 855'ten 650
   üyeliği bulunuyor. Kapanmalar, kayyım atamaları ve enflasyonun gerisinde kalan
   ücretler gazeteciliği dar bir ekonomik alana sıkıştırdı.
 status: Taslak
-pubDate: 2026-12-14 10:00
+pubDate: 2026-12-16 10:00
 category: Veri Haberciliği
 author: Onur Metin
 ---
