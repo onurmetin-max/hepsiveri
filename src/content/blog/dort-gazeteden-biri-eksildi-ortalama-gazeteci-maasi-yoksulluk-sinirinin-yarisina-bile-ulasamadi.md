@@ -7,12 +7,13 @@ description: Son üç yılda resmî ilan yayımlayan gazete sayısı 855'ten 650
   yalnızca yüzde 17,9'unda göreve bağlı basın kartı, yüzde 13,3'ünde sendika
   üyeliği bulunuyor. Kapanmalar, kayyım atamaları ve enflasyonun gerisinde kalan
   ücretler gazeteciliği dar bir ekonomik alana sıkıştırdı.
+heroImage: /uploads/gazete-hv.jpg
 status: Yayında
 pubDate: 2026-12-16 10:00
 category: Veri Haberciliği
 author: Onur Metin
 ---
-Hepsiveri | 15 Aralık 2026
+Onur Metin | Hepsiveri | 15 Aralık 2026
 
 Türkiye'de gazetecilik bugün yalnızca haber takibi ya da yargı süreçleriyle değil, ölçülebilir bir ekonomik daralmayla sınanıyor. Resmî ilan alan gazetelerin sayısı hızla azalırken, bu gazetelerdeki kayıtlı istihdam tek yılda yüzde 13,9 küçüldü. İnternet haber sitelerindeki sınırlı kadro artışı yazılı basındaki kaybı telafi etmeye yetmedi. Sektörde çalışan gazetecilerin önemli bir bölümü ise basın kartı engelleri, düşük sendikalaşma ve yoksulluk sınırının yarısına dahi ulaşamayan ücretlerle karşı karşıya.
 
@@ -77,8 +78,6 @@ Burada iki rakamın farklı finansal büyüklükleri ölçtüğünü not etmek g
 <div class="flourish-wrapper">
 <div class="flourish-embed flourish-chart" data-src="visualisation/31257617"></div>
 </div>
-
-
 
 ## AYM'nin iptal ettiği ilan kesme yetkisi yeni kanunla geri döndü
 
