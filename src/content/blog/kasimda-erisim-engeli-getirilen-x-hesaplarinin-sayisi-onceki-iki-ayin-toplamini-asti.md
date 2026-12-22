@@ -35,7 +35,7 @@ Eylül ve ekimin toplamı 2.137’ydi. Eylül ve ekimde günde ortalama 35,0 hes
 
 ## Erişim engeli getirilen hesap Türkiye’de görülebilir mi?
 
-İFÖD, Gıda Dedektifi ve Nasuh Mahruki’nin de aralarında bulunduğu altı yüksek takipçili hesap için kasımda erişim engeli bildirirken, inceleme sırasında bu hesapların Türkiye’den hâlâ görülebildiğini kaydetti. Bu haberin yazıldığı 21 Aralık tarihinde, hala Gıda Dedektifi'nin Aynı [bültene](https://ifade.org.tr/basin-bultenleri-ve-duyurular/uc-ayda-on-yilin-toplami-asildi-kasimda-en-az-2-810-x-hesabi-erisime-engellendi/) göre X, Salda Gölü Koruma Derneği ve Ekoloji Birliği’nin hesaplarını ise Türkiye’deki kullanıcılardan gizledi.
+İFÖD, Gıda Dedektifi ve Nasuh Mahruki’nin de aralarında bulunduğu altı yüksek takipçili hesap için kasımda erişim engeli bildirirken, inceleme sırasında bu hesapların Türkiye’den hâlâ görülebildiğini kaydetti. Bu haberin yazıldığı 22 Aralık (2026) tarihinde, hala Gıda Dedektifi'nin ve Nasuh Mahruki'nin hesapları görülebiliyor. Aynı [bültene](https://ifade.org.tr/basin-bultenleri-ve-duyurular/uc-ayda-on-yilin-toplami-asildi-kasimda-en-az-2-810-x-hesabi-erisime-engellendi/) göre X, Salda Gölü Koruma Derneği ve Ekoloji Birliği’nin hesaplarını ise Türkiye’deki kullanıcılardan gizledi.
 
 [X’in yardım sayfasına](https://help.x.com/en/rules-and-policies/post-withheld-by-country) göre platform, belirli bir ülkede tek bir gönderiye veya hesabın tümüne erişimi kısıtlayabiliyor. İFÖD kasımda bildirdiği 2.810 hesabın kaçını X’in Türkiye’de gizlediğine ilişkin bir toplam yayımlamadı.
 
