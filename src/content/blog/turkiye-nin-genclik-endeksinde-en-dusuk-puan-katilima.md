@@ -48,6 +48,10 @@ Gençlerin yaşam koşulları nasıl değişti?
 
 Kaynak: TÜİK, [Türkiye Gençlik Endeksi, 2025](https://veriportali.tuik.gov.tr/tr/press/62070). Puan farkları yayımlanan değerler üzerinden hesaplandı.
 
+<div class="flourish-wrapper">
+<div class="flourish-embed flourish-chart" data-src="visualisation/31327435"></div>
+</div>
+
 Katılımın diğer alanlardan ne ölçüde ayrıştığı, kendisine en yakın bileşenle karşılaştırıldığında daha belirgin hâle geliyor.
 
 2025'te en düşük ikinci puana sahip güvenlik ve koruma bileşeni 59,9 puandayken katılım 31,4 puanda kaldı. İki alan arasındaki fark 28,5 puan oldu.
@@ -116,6 +120,10 @@ Gençler hangi kuruluşlarda yer alıyor?
 
 Kaynak: GoFor ve KONDA, Gençlerin Politik Tercihleri Araştırması 2024, s. 34. Kent konseyi oranı, raporda belirtilen dört katılımcı üzerinden yaklaşık olarak hesaplandı. Kategoriler birbirini dışlamıyor. 
 
+<div class="flourish-wrapper">
+<div class="flourish-embed flourish-chart" data-src="visualisation/31327487"></div>
+</div>
+
 Araştırmada en dikkat çekici sonuçlardan biri kent konseylerine ilişkin.
 
 Görüşülen 1.864 gençten yalnızca dördü (oran olarak on binde 2) kent konseyine üye veya gönüllü olduğunu söyledi.
@@ -171,7 +179,7 @@ Adrese Dayalı Nüfus Kayıt Sistemi sonuçlarına göre 15-24 yaş grubundaki g
 
 İki yaş grubunun katılım puanları ise farklı yönlerde değişti.
 
-| Yaş grubu | 2020 katılım puanı | 2025 katılım puanı | Değişim |
+\| Yaş grubu | 2020 katılım puanı | 2025 katılım puanı | Değişim |
 | 15-24 | 32,8 | 31,4 | -1,4 |
 | 15-29 | 33,2 | 34,6 | +1,4 |
 
