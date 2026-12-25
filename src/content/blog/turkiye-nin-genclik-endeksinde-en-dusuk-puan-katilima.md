@@ -118,9 +118,9 @@ Kaynak: GoFor ve KONDA, Gençlerin Politik Tercihleri Araştırması 2024, s. 34
 
 Araştırmada en dikkat çekici sonuçlardan biri kent konseylerine ilişkin.
 
-Görüşülen 1.864 gençten yalnızca dördü kent konseyine üye veya gönüllü olduğunu söyledi.
+Görüşülen 1.864 gençten yalnızca dördü (oran olarak on binde 2) kent konseyine üye veya gönüllü olduğunu söyledi.
 
-Gençler neden karar süreçlerine katılmıyor?
+## Gençler neden karar süreçlerine katılmıyor?
 
 Aynı araştırmada gençlere belediyelerin karar alma süreçlerine katılmalarının önündeki engeller de soruldu.
 
