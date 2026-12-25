@@ -5,7 +5,7 @@ description: 2025’te gıda imalatında KOBİ’lerin ücretli çalışan baş�
   her 100 liraya karşılık büyük işletmeler yaklaşık 281 lira harcadı. İki grup
   arasındaki yıllık fark ücretli çalışan başına 769 bin lirayı buldu.
 status: Yayında
-pubDate: 2026-12-27 10:00
+pubDate: 2026-12-25 10:00
 category: Veri Haberciliği
 author: Onur Metin
 ---
