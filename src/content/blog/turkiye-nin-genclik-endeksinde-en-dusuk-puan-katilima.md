@@ -134,7 +134,6 @@ Aynı araştırmada gençlere belediyelerin karar alma süreçlerine katılmalar
 
 Katılımcıların yüzde 29'u bu süreçlere ilgi duymadığını belirtirken yüzde 27'si partizanlık ve siyasi kutuplaşmayı engel olarak gösterdi.
 
-
 **Gençlerin katılımının önündeki engeller ve Oranları**
 
 | Katılımın önündeki engeller | Oran |
@@ -146,7 +145,6 @@ Katılımcıların yüzde 29'u bu süreçlere ilgi duymadığını belirtirken y
 | Çabalarının değişim yaratacağına inanmama | %20 |
 | Bilgi ve becerilerini yetersiz görme | %10 |
 | Diğer | %7 |
-
 
 Kaynak: GoFor ve KONDA, 2024, s. 48. Birden fazla yanıt verilebildiği için oranların toplamı yüzde 100'ü aşıyor. 
 
