@@ -8,7 +8,7 @@ description: Türkiye’de 15-24 yaş grubundaki gençlerin genel iyilik hâlini
 datasetUrl: https://veriportali.tuik.gov.tr/tr/press/62070
 heroImage: /uploads/genclik.jpg
 status: Taslak
-pubDate: 2026-12-26 10:00
+pubDate: 2026-12-25 10:00
 category: Veri Haberciliği
 author: Onur Metin
 ---
