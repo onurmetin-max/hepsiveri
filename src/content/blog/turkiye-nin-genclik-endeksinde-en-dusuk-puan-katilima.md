@@ -174,6 +174,10 @@ Bu milletvekillerinin üçü kadın, ikisi erkekti.
 
 Kaynak: Parlamentolar Arası Birlik (IPU), Haziran 2023. Oranlar milletvekili sayıları üzerinden hesaplandı. 
 
+<div class="flourish-wrapper">
+<div class="flourish-embed flourish-chart" data-src="visualisation/31327656"></div>
+</div>
+
 Buna göre yasama döneminin başlangıcında her 120 milletvekilinden yalnızca biri 30 yaş ve altındaydı.
 Genç nüfusun payı da azalıyor
 Gençlerin toplumsal ve siyasal hayata katılımına ilişkin veriler, Türkiye'nin demografik yapısındaki değişimle aynı döneme denk geliyor.
