@@ -133,14 +133,21 @@ Görüşülen 1.864 gençten yalnızca dördü (oran olarak on binde 2) kent kon
 Aynı araştırmada gençlere belediyelerin karar alma süreçlerine katılmalarının önündeki engeller de soruldu.
 
 Katılımcıların yüzde 29'u bu süreçlere ilgi duymadığını belirtirken yüzde 27'si partizanlık ve siyasi kutuplaşmayı engel olarak gösterdi.
-Katılımın önündeki engeller	Oran
-İlgi duymama	%29
-Partizanlık ve siyasi kutuplaşma	%27
-Zaman yetersizliği	%24
-Yerel yönetimin ilgisizliği	%21
-Çabalarının değişim yaratacağına inanmama	%20
-Bilgi ve becerilerini yetersiz görme	%10
-Diğer	%7
+
+
+**Gençlerin katılımının önündeki engeller ve Oranları**
+
+| Katılımın önündeki engeller | Oran |
+| --- | --- |
+| İlgi duymama | %29 |
+| Partizanlık ve siyasi kutuplaşma | %27 |
+| Zaman yetersizliği | %24 |
+| Yerel yönetimin ilgisizliği | %21 |
+| Çabalarının değişim yaratacağına inanmama | %20 |
+| Bilgi ve becerilerini yetersiz görme | %10 |
+| Diğer | %7 |
+
+
 Kaynak: GoFor ve KONDA, 2024, s. 48. Birden fazla yanıt verilebildiği için oranların toplamı yüzde 100'ü aşıyor. 
 
 Her beş gençten biri, göstereceği çabanın herhangi bir değişiklik yaratacağına inanmadığını ifade etti.
