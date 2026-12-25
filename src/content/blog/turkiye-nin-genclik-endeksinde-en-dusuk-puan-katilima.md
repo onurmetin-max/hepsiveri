@@ -186,7 +186,7 @@ Adrese Dayalı Nüfus Kayıt Sistemi sonuçlarına göre 15-24 yaş grubundaki g
 
 İki yaş grubunun katılım puanları ise farklı yönlerde değişti.
 
-\| Yaş grubu | 2020 katılım puanı | 2025 katılım puanı | Değişim |
+| Yaş grubu | 2020 katılım puanı | 2025 katılım puanı | Değişim |
 | 15-24 | 32,8 | 31,4 | -1,4 |
 | 15-29 | 33,2 | 34,6 | +1,4 |
 
