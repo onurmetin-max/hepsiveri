@@ -126,7 +126,7 @@ Kaynak: GoFor ve KONDA, Gençlerin Politik Tercihleri Araştırması 2024, s. 34
 
 Araştırmada en dikkat çekici sonuçlardan biri kent konseylerine ilişkin.
 
-Görüşülen 1.864 gençten yalnızca dördü (oran olarak on binde 2) kent konseyine üye veya gönüllü olduğunu söyledi.
+Görüşülen 1864 gençten yalnızca dördü (oran olarak binde 2) kent konseyine üye veya gönüllü olduğunu söyledi.
 
 ## Gençler neden karar süreçlerine katılmıyor?
 
@@ -192,8 +192,6 @@ Adrese Dayalı Nüfus Kayıt Sistemi sonuçlarına göre 15-24 yaş grubundaki g
 | --- | --- | --- |
 | 15-24 | 32,8 | 31,4 |
 | 15-29 | 33,2 | 34,6 |
-
-
 
 Her iki yaş grubunda da katılım, 2025 itibarıyla sekiz bileşen arasında son sırada yer aldı.
 
