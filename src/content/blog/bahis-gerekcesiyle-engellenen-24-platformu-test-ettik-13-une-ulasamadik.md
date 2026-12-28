@@ -25,142 +25,7 @@ Ancak HepsiVeri’nin 27 Aralık’ta gerçekleştirdiği kontrollerde iki platf
 
 Audiomack’e hem sabit hem de mobil internet bağlantısı üzerinden erişilebildi. Platform üzerinden müzik dinlenebildi. JustWatch’ın internet sitesine ise her iki bağlantı üzerinden de ulaşılamadı.
 
-<div class="hepsiveri-html-embed">
-<section class="hv27g">
-<style>
-.hv27g {
-  font-family: Arial, sans-serif;
-  color: #182c3c;
-  background: #fff;
-  margin: 28px auto;
-  border: 1px solid #d7e1e3;
-  border-radius: 14px;
-  padding: clamp(14px, 3vw, 26px);
-  max-width: 920px;
-  box-sizing: border-box;
-  text-align: left;
-}
-.hv27g * { box-sizing: border-box; }
-.hv27g h3 {
-  font-size: clamp(21px, 3vw, 28px);
-  font-weight: 700;
-  line-height: 1.2;
-  margin: 8px 0 12px;
-  letter-spacing: -.6px;
-  color: #132a3b;
-}
-.hv27g .hv-tag {
-  font-size: 12px;
-  font-weight: 700;
-  color: #057167;
-  letter-spacing: 1.3px;
-}
-.hv27g .hv-description {
-  font-size: 14px;
-  color: #526373;
-  line-height: 1.5;
-}
-.hv27g .hv-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin: 20px 0;
-}
-.hv27g .hv-card {
-  padding: 18px;
-  background: #eef8f4;
-  border-top: 5px solid #007869;
-  color: #00574f;
-  border-radius: 8px;
-}
-.hv27g .hv-bad {
-  background: #fff1ed;
-  color: #903321;
-  border-color: #bc4830;
-}
-.hv27g .hv-name {
-  display: block;
-  font-size: 23px;
-  font-weight: 700;
-  margin-bottom: 5px;
-}
-.hv27g .hv-date {
-  font-size: 13px;
-  color: #526373;
-}
-.hv27g .hv-test {
-  margin-top: 22px;
-}
-.hv27g .hv-label {
-  font-size: 14px;
-  margin-bottom: 5px;
-  line-height: 1.4;
-}
-.hv27g .hv-value {
-  font-size: 19px;
-  font-weight: 700;
-}
-.hv27g .hv-track {
-  height: 10px;
-  background: #d3e7e2;
-  margin-top: 8px;
-  border-radius: 8px;
-  overflow: hidden;
-}
-.hv27g .hv-track i {
-  display: block;
-  height: 100%;
-  background: #007869;
-  min-width: 4px;
-  border-radius: 8px;
-}
-.hv27g .hv-bad .hv-track {
-  background: #f3d3ca;
-}
-.hv27g .hv-bad .hv-track i {
-  background: repeating-linear-gradient(
-    120deg,
-    #b54630 0 5px,
-    #d5745f 5px 8px
-  );
-}
-.hv27g .hv-check {
-  border-top: 1px solid #132a3b22;
-  margin-top: 22px;
-  padding-top: 14px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-.hv27g .hv-check strong {
-  display: block;
-  font-size: 17px;
-  margin-top: 4px;
-}
-.hv27g .hv-note {
-  font-size: 13px;
-  line-height: 1.6;
-  color: #526373;
-}
-.hv27g .hv-footer {
-  border-top: 1px solid #dee6e8;
-  padding-top: 13px;
-  margin-top: 18px;
-  font-size: 12px;
-  line-height: 1.7;
-  color: #526373;
-}
-.hv27g a {
-  color: #00675e;
-  text-decoration: underline;
-}
-@media (max-width: 600px) {
-  .hv27g .hv-grid {
-    grid-template-columns: 1fr;
-  }
-}
-</style>
 
-<div class="hv-tag">ERİŞİM TESTİ · 27 ARALIK 2026</div>
 
 <h3>Audiomack’te müzik çaldı, JustWatch açılmadı</h3>
 
@@ -175,52 +40,58 @@ Audiomack’e hem sabit hem de mobil internet bağlantısı üzerinden erişileb
     <span class="hv-name">Audiomack</span>
     <div class="hv-date">Engel kararı: 17 Aralık 2026</div>
 
-    <div class="hv-test">
-      <div class="hv-label">27 Aralık akşamı · 1. deneme</div>
-      <div class="hv-value">0,336 saniye</div>
-      <div class="hv-track">
-        <i style="width:2.8%"></i>
-      </div>
-    </div>
+```
+<div class="hv-test">
+  <div class="hv-label">27 Aralık akşamı · 1. deneme</div>
+  <div class="hv-value">0,336 saniye</div>
+  <div class="hv-track">
+    <i style="width:2.8%"></i>
+  </div>
+</div>
 
-    <div class="hv-test">
-      <div class="hv-label">27 Aralık gecesi · 2. deneme</div>
-      <div class="hv-value">0,583 saniye</div>
-      <div class="hv-track">
-        <i style="width:4.86%"></i>
-      </div>
-    </div>
+<div class="hv-test">
+  <div class="hv-label">27 Aralık gecesi · 2. deneme</div>
+  <div class="hv-value">0,583 saniye</div>
+  <div class="hv-track">
+    <i style="width:4.86%"></i>
+  </div>
+</div>
 
-    <div class="hv-check">
-      Sabit ve mobil internet kontrolü
-      <strong>✓ Müzik dinlenebildi</strong>
-    </div>
+<div class="hv-check">
+  Sabit ve mobil internet kontrolü
+  <strong>✓ Müzik dinlenebildi</strong>
+</div>
+```
+
   </div>
 
   <div class="hv-card hv-bad">
     <span class="hv-name">JustWatch</span>
     <div class="hv-date">Engel kararı: 23 Aralık 2026</div>
 
-    <div class="hv-test">
-      <div class="hv-label">27 Aralık akşamı · 1. deneme</div>
-      <div class="hv-value">Zaman aşımı</div>
-      <div class="hv-track">
-        <i style="width:100%"></i>
-      </div>
-    </div>
+```
+<div class="hv-test">
+  <div class="hv-label">27 Aralık akşamı · 1. deneme</div>
+  <div class="hv-value">Zaman aşımı</div>
+  <div class="hv-track">
+    <i style="width:100%"></i>
+  </div>
+</div>
 
-    <div class="hv-test">
-      <div class="hv-label">27 Aralık gecesi · 2. deneme</div>
-      <div class="hv-value">Zaman aşımı</div>
-      <div class="hv-track">
-        <i style="width:100%"></i>
-      </div>
-    </div>
+<div class="hv-test">
+  <div class="hv-label">27 Aralık gecesi · 2. deneme</div>
+  <div class="hv-value">Zaman aşımı</div>
+  <div class="hv-track">
+    <i style="width:100%"></i>
+  </div>
+</div>
 
-    <div class="hv-check">
-      Sabit ve mobil internet kontrolü
-      <strong>× Site açılamadı</strong>
-    </div>
+<div class="hv-check">
+  Sabit ve mobil internet kontrolü
+  <strong>× Site açılamadı</strong>
+</div>
+```
+
   </div>
 
 </div>
@@ -488,7 +359,8 @@ Diğer 11 hizmetten altısının internet sitesi tarayıcıda açıldı. Üçün
 }
 </style>
 
-<div class="hv-tag">İNTERAKTİF TABLO · 27 ARALIK 2026</div>
+<div class="hv-tag">İNTERAKTİF TABLO · 27 ARALIK 2026
+</div>
 
 <h3>Hangi platformlara erişilebiliyor?</h3>
 
@@ -541,6 +413,7 @@ Diğer 11 hizmetten altısının internet sitesi tarayıcıda açıldı. Üçün
   </select>
 
   <button type="button">Sıfırla</button>
+
 </div>
 
 <output aria-live="polite">24 platform</output>
