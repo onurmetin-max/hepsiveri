@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "cms": "decap-server",
-    "prebuild": "node scripts/generate-media-manifest.mjs",
+    "prebuild": "node scripts/generate-media-manifest.mjs && node scripts/generate-og-images.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",

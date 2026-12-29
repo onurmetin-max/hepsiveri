@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { resolveSocialImageUrl } from '../utils/ogImage';
 
 export async function getStaticPaths() {
 	const staticPages = new Set([
@@ -15,6 +16,9 @@ export async function getStaticPaths() {
 		'admin',
 		'blog',
 		'haber',
+		'taslak',
+		'kart-uretici',
+		'link',
 		'kategori',
 		'yazar',
 		'news-sitemap.xml',
@@ -29,11 +33,49 @@ export async function getStaticPaths() {
 		.filter((post) => !staticPages.has(post.id))
 		.map((post) => ({
 			params: { slug: post.id },
-			props: { target: `/haber/${post.id}/` },
+			props: {
+				target: `/haber/${post.id}/`,
+				title: post.data.title,
+				description: post.data.description || '',
+				heroImage: post.data.heroImage,
+			},
 		}));
 }
 
-const { target } = Astro.props;
-return Astro.redirect(target, 301);
+const { target, title, description, heroImage } = Astro.props;
+const siteOrigin = (Astro.site?.href || 'https://hepsiveri.com').replace(/\/+$/, '');
+const canonicalUrl = `${siteOrigin}${target}`;
+const socialImg = resolveSocialImageUrl(heroImage, siteOrigin);
 ---
-
+<!doctype html>
+<html lang="tr">
+	<head>
+		<meta charset="utf-8" />
+		<title>{title} | HepsiVeri</title>
+		<meta name="description" content={description} />
+		<meta name="robots" content="noindex" />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:type" content="article" />
+		<meta property="og:site_name" content="HepsiVeri" />
+		<meta property="og:locale" content="tr_TR" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={`${title} | HepsiVeri`} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={socialImg.url} />
+		<meta property="og:image:secure_url" content={socialImg.url} />
+		<meta property="og:image:type" content={socialImg.type} />
+		{socialImg.width && <meta property="og:image:width" content={String(socialImg.width)} />}
+		{socialImg.height && <meta property="og:image:height" content={String(socialImg.height)} />}
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={`${title} | HepsiVeri`} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={socialImg.url} />
+		<meta http-equiv="refresh" content={`0;url=${target}`} />
+		<script is:inline define:vars={{ target }}>
+			window.location.replace(target);
+		</script>
+	</head>
+	<body>
+		<p>Yönlendiriliyor: <a href={target}>{title}</a></p>
+	</body>
+</html>

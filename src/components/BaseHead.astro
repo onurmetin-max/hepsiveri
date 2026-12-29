@@ -3,9 +3,8 @@
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
-import FallbackImage from '../assets/blog-placeholder-1.jpg';
 import { SITE_TITLE } from '../consts';
-import { Font } from 'astro:assets';
+import { resolveSocialImageUrl } from '../utils/ogImage';
 
 interface Props {
 	title: string;
@@ -20,14 +19,15 @@ interface Props {
 	noindex?: boolean;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://hepsiveri.com');
+const siteOrigin = (Astro.site?.href || 'https://hepsiveri.com').replace(/\/+$/, '');
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
 
-const { title, description, image = FallbackImage, isArticle = false, pubDate, updatedDate, author, category, tags = [], noindex = false } = Astro.props;
+const { title, description, image, isArticle = false, pubDate, updatedDate, author, category, tags = [], noindex = false } = Astro.props;
 const ogType = isArticle ? 'article' : 'website';
+const safeDescription = (description || 'Kanıta dayalı bağımsız araştırmacı gazetecilik.').trim();
 
-const resolvedImageUrl = typeof image === 'string'
-	? new URL(image, Astro.site || 'https://hepsiveri.com').href
-	: new URL(image.src, Astro.site || 'https://hepsiveri.com').href;
+const socialImg = resolveSocialImageUrl(image, siteOrigin);
+const resolvedImageUrl = socialImg.url;
 ---
 
 <!-- Global Metadata -->
@@ -63,14 +63,19 @@ const resolvedImageUrl = typeof image === 'string'
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
-<meta name="description" content={description} />
+<meta name="description" content={safeDescription} />
+<link rel="image_src" href={resolvedImageUrl} />
 
-<!-- Open Graph / Facebook -->
+<!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
 <meta property="og:type" content={ogType} />
-<meta property="og:url" content={Astro.url} />
+<meta property="og:url" content={canonicalURL.href} />
 <meta property="og:title" content={title} />
-<meta property="og:description" content={description} />
+<meta property="og:description" content={safeDescription} />
 <meta property="og:image" content={resolvedImageUrl} />
+<meta property="og:image:secure_url" content={resolvedImageUrl} />
+<meta property="og:image:type" content={socialImg.type} />
+{socialImg.width && <meta property="og:image:width" content={String(socialImg.width)} />}
+{socialImg.height && <meta property="og:image:height" content={String(socialImg.height)} />}
 <meta property="og:image:alt" content={title} />
 <meta property="og:locale" content="tr_TR" />
 <meta property="og:site_name" content="HepsiVeri" />
@@ -93,9 +98,9 @@ const resolvedImageUrl = typeof image === 'string'
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:url" content={Astro.url} />
+<meta name="twitter:url" content={canonicalURL.href} />
 <meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={description} />
+<meta name="twitter:description" content={safeDescription} />
 <meta name="twitter:image" content={resolvedImageUrl} />
 <meta name="twitter:image:alt" content={title} />
 

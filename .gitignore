@@ -26,4 +26,5 @@ pnpm-debug.log*
 # temporary and migration backup files
 scratch/
 eski-site-icerikler/
+public/og/
 
