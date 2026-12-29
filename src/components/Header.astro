@@ -15,6 +15,7 @@ const searchItems = allPosts.map((post) => ({
 }));
 
 const todayFormatted = new Intl.DateTimeFormat('tr-TR', {
+	timeZone: 'Europe/Istanbul',
 	day: 'numeric',
 	month: 'long',
 	year: 'numeric',
@@ -28,6 +29,21 @@ const todayFormatted = new Intl.DateTimeFormat('tr-TR', {
 		<div class="utility-inner">
 			<div class="utility-left">
 				<span class="utility-date" id="live-date">{todayFormatted}</span>
+				<script is:inline>
+					(function () {
+						var el = document.getElementById('live-date');
+						if (!el) return;
+						try {
+							el.textContent = new Intl.DateTimeFormat('tr-TR', {
+								timeZone: 'Europe/Istanbul',
+								day: 'numeric',
+								month: 'long',
+								year: 'numeric',
+								weekday: 'long'
+							}).format(new Date());
+						} catch (e) {}
+					})();
+				</script>
 				<span class="utility-divider">•</span>
 				<span class="utility-edition">Açık Veri Gazetesi</span>
 			</div>
