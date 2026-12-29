@@ -20,7 +20,7 @@
 
       /* --- WordPress Tarzı 2 Kolon Editör Düzeni --- */
       
-      /* Önizleme butonunu gizle */
+      /* Decap CMS yerleşik önizleme geçiş düğmesini gizle (kendi Türkçe Canlı Önizleme çubuğumuzu kullanıyoruz) */
       button[class*="EditorToggle"] {
         display: none !important;
       }
@@ -30,9 +30,125 @@
         background-color: #f8fafc !important;
       }
 
-      /* Dış Scroll Kapsayıcısı (qF - e1nx103k2): Tam genişlikte blok olmalı, grid olmamalı */
+      /* SplitPane Yönetimi: Varsayılan olarak tam genişlik 2 kolon editör, önizleme sadece açıldığında görünür */
+      body:not(.hv-preview-full):not(.hv-preview-split) .SplitPane > .Pane1 {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+      }
+      body:not(.hv-preview-full):not(.hv-preview-split) .SplitPane > .Resizer,
+      body:not(.hv-preview-full):not(.hv-preview-split) .SplitPane > .Pane2 {
+        display: none !important;
+      }
+
+      /* Tam Ekran Canlı Önizleme Modu */
+      body.hv-preview-full .SplitPane > .Pane1,
+      body.hv-preview-full .SplitPane > .Resizer {
+        display: none !important;
+      }
+      body.hv-preview-full .SplitPane > .Pane2 {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 1 100% !important;
+        background: #ffffff !important;
+      }
+      body.hv-preview-full .SplitPane > .Pane2 iframe {
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      /* Yan Yana (50/50) Canlı Önizleme Modu */
+      body.hv-preview-split .SplitPane > .Pane1 {
+        display: block !important;
+        width: 50% !important;
+        flex: 0 0 50% !important;
+      }
+      body.hv-preview-split .SplitPane > .Resizer {
+        display: block !important;
+      }
+      body.hv-preview-split .SplitPane > .Pane2 {
+        display: block !important;
+        width: 50% !important;
+        flex: 1 1 50% !important;
+        border-left: 2px solid #cbd5e1 !important;
+        background: #ffffff !important;
+      }
+      body.hv-preview-split .hepsiveri-wordpress-grid {
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+      }
+      body.hv-preview-split .hepsiveri-wordpress-grid > div {
+        grid-column: auto !important;
+        grid-row: auto !important;
+      }
+
+      /* Floating HepsiVeri Önizleme & Taslak Çubuğu */
+      .hv-cms-toolbar {
+        position: fixed;
+        bottom: 20px;
+        right: 24px;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(15, 23, 42, 0.94);
+        backdrop-filter: blur(10px);
+        padding: 8px 10px;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .hv-cms-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+        font-family: inherit;
+      }
+      .hv-cms-btn.primary {
+        background: #1f9a77;
+        color: #ffffff;
+      }
+      .hv-cms-btn.primary:hover {
+        background: #167c5f;
+      }
+      .hv-cms-btn.primary.active {
+        background: #f59e0b;
+        color: #1c1917;
+      }
+      .hv-cms-btn.secondary {
+        background: rgba(255, 255, 255, 0.12);
+        color: #f8fafc;
+      }
+      .hv-cms-btn.secondary:hover {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      .hv-cms-btn.secondary.active {
+        background: #3b82f6;
+        color: #ffffff;
+      }
+      .hv-cms-btn.draft-link {
+        background: rgba(245, 158, 11, 0.2);
+        color: #fde68a;
+        border: 1px solid rgba(245, 158, 11, 0.45);
+      }
+      .hv-cms-btn.draft-link:hover {
+        background: rgba(245, 158, 11, 0.34);
+      }
+
+      /* Dış Scroll Kapsayıcısı: Tam genişlikte blok olmalı, grid olmamalı */
       div[class*="e1nx103k2"],
       div[class*="NoPreviewContainer"] > div,
+      .SplitPane > .Pane1 > div,
       .hepsiveri-outer-pane {
         display: block !important;
         width: 100% !important;
@@ -199,6 +315,9 @@
     <script is:inline>
       window.CMS_MANUAL_INIT = true;
     </script>
+
+    <!-- Markdown İşleyici (Canlı Önizleme için GFM Tablo ve HTML Destekli) -->
+    <script is:inline src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 
     <!-- Decap CMS Script -->
     <script is:inline src="https://unpkg.com/decap-cms@^3.1.2/dist/decap-cms.js"></script>
@@ -469,20 +588,456 @@
           });
         }
 
+        // 4.4 HepsiVeri Birebir Canlı Önizleme Şablonu (Taslak ve Yayındaki Haberler İçin)
+        if (window.CMS && typeof window.CMS.registerPreviewTemplate === 'function' && window.createClass && window.h) {
+          const previewStyles = `
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+            * { box-sizing: border-box; }
+            body {
+              margin: 0;
+              padding: 0;
+              font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+              background: #fbfbfa;
+              color: #1e293b;
+              line-height: 1.75;
+            }
+            .hv-prev-banner {
+              padding: 12px 24px;
+              font-size: 13px;
+              font-weight: 700;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 12px;
+              position: sticky;
+              top: 0;
+              z-index: 20;
+            }
+            .hv-prev-banner.draft {
+              background: linear-gradient(90deg, #78350f, #92400e);
+              color: #fef3c7;
+              border-bottom: 2px solid #f59e0b;
+            }
+            .hv-prev-banner.live {
+              background: #064e3b;
+              color: #d1fae5;
+              border-bottom: 2px solid #10b981;
+            }
+            .hv-prev-pill {
+              padding: 3px 10px;
+              border-radius: 999px;
+              font-size: 11px;
+              letter-spacing: 0.05em;
+              text-transform: uppercase;
+              font-weight: 800;
+            }
+            .hv-prev-banner.draft .hv-prev-pill { background: #f59e0b; color: #1c1917; }
+            .hv-prev-banner.live .hv-prev-pill { background: #10b981; color: #022c22; }
+            .hv-prev-wrap {
+              max-width: 860px;
+              margin: 0 auto;
+              padding: 32px 28px 96px;
+              background: #ffffff;
+              min-height: 100vh;
+              box-shadow: 0 0 0 1px #e2e8f0;
+            }
+            .hv-prev-cat {
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              font-size: 13px;
+              font-weight: 700;
+              color: #1f9a77;
+              background: #ecfdf5;
+              border: 1px solid #a7f3d0;
+              padding: 5px 14px;
+              border-radius: 999px;
+              margin-bottom: 16px;
+            }
+            .hv-prev-dot {
+              width: 7px;
+              height: 7px;
+              border-radius: 50%;
+              background: #1f9a77;
+            }
+            .hv-prev-title {
+              font-family: 'Plus Jakarta Sans', sans-serif;
+              font-size: 38px;
+              line-height: 1.18;
+              font-weight: 800;
+              color: #0f172a;
+              letter-spacing: -0.025em;
+              margin: 0 0 16px 0;
+            }
+            .hv-prev-desc {
+              font-size: 19px;
+              line-height: 1.6;
+              color: #334155;
+              margin: 0 0 22px 0;
+            }
+            .hv-prev-byline {
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-wrap: wrap;
+              gap: 12px;
+              padding: 14px 0;
+              border-top: 1px solid #e2e8f0;
+              border-bottom: 1px solid #e2e8f0;
+              margin-bottom: 26px;
+              font-size: 14px;
+              color: #475569;
+            }
+            .hv-prev-author {
+              font-weight: 700;
+              color: #0f172a;
+            }
+            .hv-prev-meta {
+              display: flex;
+              gap: 8px;
+              flex-wrap: wrap;
+            }
+            .hv-prev-badge {
+              background: #f8fafc;
+              border: 1px solid #e2e8f0;
+              padding: 4px 10px;
+              border-radius: 6px;
+              font-size: 12.5px;
+              font-weight: 600;
+              color: #475569;
+            }
+            .hv-prev-hero {
+              margin: 0 0 30px 0;
+            }
+            .hv-prev-hero img {
+              width: 100%;
+              max-height: 440px;
+              object-fit: cover;
+              border-radius: 10px;
+              display: block;
+            }
+            .hv-prev-hero figcaption {
+              margin-top: 8px;
+              font-size: 13px;
+              color: #64748b;
+            }
+            .hv-prev-body {
+              font-size: 17.5px;
+              line-height: 1.82;
+              color: #334155;
+            }
+            .hv-prev-body h2 {
+              font-family: 'Plus Jakarta Sans', sans-serif;
+              font-size: 26px;
+              font-weight: 800;
+              color: #0f172a;
+              margin: 34px 0 14px;
+              line-height: 1.3;
+            }
+            .hv-prev-body h3 {
+              font-family: 'Plus Jakarta Sans', sans-serif;
+              font-size: 21px;
+              font-weight: 700;
+              color: #0f172a;
+              margin: 28px 0 12px;
+            }
+            .hv-prev-body p {
+              margin: 0 0 18px 0;
+            }
+            .hv-prev-body a {
+              color: #1f9a77;
+              text-decoration: underline;
+            }
+            .hv-prev-body blockquote {
+              margin: 24px 0;
+              padding: 16px 22px;
+              border-left: 4px solid #1f9a77;
+              background: #f8fafc;
+              color: #334155;
+              border-radius: 0 8px 8px 0;
+            }
+            .hv-prev-body img {
+              max-width: 100%;
+              height: auto;
+              border-radius: 8px;
+              margin: 16px 0;
+            }
+            .hv-prev-body table {
+              width: 100%;
+              border-collapse: collapse;
+              margin: 24px 0;
+              font-size: 14.5px;
+            }
+            .hv-prev-body th, .hv-prev-body td {
+              padding: 10px 14px;
+              border: 1px solid #e2e8f0;
+              text-align: left;
+            }
+            .hv-prev-body th {
+              background: #f8fafc;
+              font-weight: 700;
+              color: #0f172a;
+            }
+            .hv-prev-body tr:nth-child(even) td {
+              background: #fafafa;
+            }
+            .hv-prev-body .flourish-wrapper {
+              margin: 26px 0;
+              background: #f8fafc;
+              padding: 14px;
+              border: 1px solid #e2e8f0;
+              border-radius: 10px;
+            }
+            .hv-prev-body .hepsiveri-html-embed {
+              margin: 26px 0;
+              max-width: 100%;
+              overflow-x: auto;
+            }
+            .hv-prev-tags {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              margin-top: 32px;
+              padding-top: 20px;
+              border-top: 1px solid #e2e8f0;
+            }
+            .hv-prev-tag {
+              background: #f1f5f9;
+              color: #475569;
+              padding: 4px 12px;
+              border-radius: 999px;
+              font-size: 13px;
+              font-weight: 600;
+            }
+          `;
+          window.CMS.registerPreviewStyle(previewStyles, { raw: true });
+
+          function renderBodyMarkdown(rawBody) {
+            if (!rawBody) return '<p style="color:#94a3b8;font-style:italic;">Haber metni henüz yazılmadı...</p>';
+            let html = rawBody;
+            if (window.marked && typeof window.marked.parse === 'function') {
+              try {
+                html = window.marked.parse(rawBody, { gfm: true, breaks: false });
+              } catch (e) {}
+            }
+            // Flourish embed etiketlerini önizlemede canlı iframe olarak göster
+            html = html.replace(
+              /<div[^>]*class="[^"]*flourish-embed[^"]*"[^>]*data-src="visualisation\/([0-9]+)"[^>]*><\/div>/gi,
+              function (_, id) {
+                return '<iframe src="https://flo.uri.sh/visualisation/' + id + '/embed" title="Flourish Görselleştirme ' + id + '" frameborder="0" scrolling="no" style="width:100%;height:520px;border:0;border-radius:8px;background:#ffffff;"></iframe>';
+              }
+            );
+            return html;
+          }
+
+          const HepsiVeriPreview = window.createClass({
+            render: function () {
+              const entry = this.props.entry;
+              const getAsset = this.props.getAsset;
+              const title = entry.getIn(['data', 'title']) || 'Başlıksız Haber';
+              const description = entry.getIn(['data', 'description']) || '';
+              const category = entry.getIn(['data', 'category']) || 'Veri Haberciliği';
+              const author = entry.getIn(['data', 'author']) || 'Onur Metin';
+              const status = entry.getIn(['data', 'status']) || 'Yayında';
+              const pubDate = entry.getIn(['data', 'pubDate']) || '';
+              const heroImage = entry.getIn(['data', 'heroImage']);
+              const heroCaption = entry.getIn(['data', 'heroImageCaption']) || '';
+              const body = entry.getIn(['data', 'body']) || '';
+              const tagsList = entry.getIn(['data', 'tags']);
+              const tags = tagsList && typeof tagsList.toJS === 'function' ? tagsList.toJS() : (Array.isArray(tagsList) ? tagsList : []);
+
+              const heroAsset = heroImage ? getAsset(heroImage) : null;
+              const heroSrc = heroAsset ? heroAsset.toString() : '';
+              const isDraft = status === 'Taslak';
+              const dateLabel = pubDate ? String(pubDate) : 'Tarih seçilmedi';
+              const words = String(body).trim().split(/\s+/).filter(Boolean).length;
+              const readMins = Math.max(1, Math.round(words / 200));
+
+              return window.h('div', {},
+                window.h('div', { className: 'hv-prev-banner ' + (isDraft ? 'draft' : 'live') },
+                  window.h('span', {},
+                    window.h('span', { className: 'hv-prev-pill' }, isDraft ? 'Taslak Canlı Önizleme' : 'Yayında Canlı Önizleme'),
+                    '  ',
+                    isDraft ? 'Henüz yayınlanmadı — yazarken anlık görünümü inceliyorsunuz.' : 'Haberin sitede görünecek canlı önizlemesi.'
+                  ),
+                  window.h('span', { style: { opacity: 0.85, fontSize: '12px' } }, 'ESC ile düzenlemeye dönebilirsiniz')
+                ),
+                window.h('article', { className: 'hv-prev-wrap' },
+                  window.h('div', { className: 'hv-prev-cat' },
+                    window.h('span', { className: 'hv-prev-dot' }),
+                    window.h('span', {}, category)
+                  ),
+                  window.h('h1', { className: 'hv-prev-title' }, title),
+                  description ? window.h('p', { className: 'hv-prev-desc' }, description) : null,
+                  window.h('div', { className: 'hv-prev-byline' },
+                    window.h('div', {},
+                      window.h('span', { className: 'hv-prev-author' }, author),
+                      window.h('span', { style: { color: '#64748b' } }, ' • HepsiVeri')
+                    ),
+                    window.h('div', { className: 'hv-prev-meta' },
+                      window.h('span', { className: 'hv-prev-badge' }, '📅 ' + dateLabel),
+                      window.h('span', { className: 'hv-prev-badge' }, '⏱️ ~' + readMins + ' dk okuma')
+                    )
+                  ),
+                  heroSrc ? window.h('figure', { className: 'hv-prev-hero' },
+                    window.h('img', { src: heroSrc, alt: heroCaption || title }),
+                    window.h('figcaption', {}, heroCaption || (title + ' / Fotoğraf: HepsiVeri Arşivi'))
+                  ) : null,
+                  window.h('div', {
+                    className: 'hv-prev-body',
+                    dangerouslySetInnerHTML: { __html: renderBodyMarkdown(body) }
+                  }),
+                  tags && tags.length > 0 ? window.h('div', { className: 'hv-prev-tags' },
+                    tags.map(function (t, i) {
+                      return window.h('span', { key: i, className: 'hv-prev-tag' }, '#' + t);
+                    })
+                  ) : null
+                )
+              );
+            }
+          });
+
+          window.CMS.registerPreviewTemplate('blog', HepsiVeriPreview);
+        }
+
         // 5. CMS'i başlat
         if (window.CMS && typeof window.CMS.init === 'function') {
           window.CMS.init();
         }
       })();
 
-      // 5. DOM Observer: Editör açıldığında alanlara yardımcı CSS sınıflarını ekler
+      // 6. Canlı Önizleme ve Taslak Araç Çubuğu Yönetimi
+      function getCurrentEditorSlug() {
+        const hash = window.location.hash || '';
+        const match = hash.match(/\/collections\/blog\/entries\/([^/?#]+)/);
+        return match ? decodeURIComponent(match[1]) : null;
+      }
+
+      function isBlogEditorOpen() {
+        const hash = window.location.hash || '';
+        if (hash.includes('/collections/blog/entries/') || hash.includes('/collections/blog/new')) {
+          return true;
+        }
+        return Boolean(document.querySelector('label[for^="title-field-"]'));
+      }
+
+      function getSelectedStatusFromEditor() {
+        const statusWrap = document.querySelector('.hepsiveri-field-status');
+        if (!statusWrap) return 'Yayında';
+        const singleVal = statusWrap.querySelector('[class*="singleValue"]');
+        const text = singleVal ? (singleVal.textContent || '') : (statusWrap.textContent || '');
+        if (text.trim() === 'Taslak' || text.includes('Taslak')) return 'Taslak';
+        return 'Yayında';
+      }
+
+      function ensureCmsToolbar() {
+        let bar = document.getElementById('hv-cms-toolbar');
+        if (!bar) {
+          bar = document.createElement('div');
+          bar.id = 'hv-cms-toolbar';
+          bar.className = 'hv-cms-toolbar';
+          bar.innerHTML = `
+            <button type="button" id="hv-btn-preview-full" class="hv-cms-btn primary">👁️ Canlı Önizle</button>
+            <button type="button" id="hv-btn-preview-split" class="hv-cms-btn secondary" title="Sol tarafta yazarken sağ tarafta canlı görün">◫ Yan Yana</button>
+            <a id="hv-btn-open-page" href="/taslak/" target="_blank" rel="noopener" class="hv-cms-btn draft-link" style="display:none;">🔗 Taslak Sayfası</a>
+            <a id="hv-btn-drafts-hub" href="/taslak/" target="_blank" rel="noopener" class="hv-cms-btn secondary" title="Kayıtlı tüm taslakların listesi">📋 Taslaklar</a>
+          `;
+          document.body.appendChild(bar);
+
+          document.getElementById('hv-btn-preview-full').addEventListener('click', () => {
+            const isFull = document.body.classList.contains('hv-preview-full');
+            document.body.classList.remove('hv-preview-split');
+            document.body.classList.toggle('hv-preview-full', !isFull);
+            syncToolbarState();
+          });
+
+          document.getElementById('hv-btn-preview-split').addEventListener('click', () => {
+            const isSplit = document.body.classList.contains('hv-preview-split');
+            document.body.classList.remove('hv-preview-full');
+            document.body.classList.toggle('hv-preview-split', !isSplit);
+            syncToolbarState();
+          });
+
+          window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && (document.body.classList.contains('hv-preview-full') || document.body.classList.contains('hv-preview-split'))) {
+              document.body.classList.remove('hv-preview-full', 'hv-preview-split');
+              syncToolbarState();
+            }
+          });
+        }
+        syncToolbarState();
+      }
+
+      function syncToolbarState() {
+        const bar = document.getElementById('hv-cms-toolbar');
+        if (!bar) return;
+        const inEditor = isBlogEditorOpen();
+        const slug = getCurrentEditorSlug();
+        const fullBtn = document.getElementById('hv-btn-preview-full');
+        const splitBtn = document.getElementById('hv-btn-preview-split');
+        const openPageBtn = document.getElementById('hv-btn-open-page');
+
+        if (!inEditor) {
+          document.body.classList.remove('hv-preview-full', 'hv-preview-split');
+        }
+
+        if (fullBtn) {
+          fullBtn.style.display = inEditor ? 'inline-flex' : 'none';
+          const isFull = document.body.classList.contains('hv-preview-full');
+          fullBtn.classList.toggle('active', isFull);
+          fullBtn.textContent = isFull ? '✏️ Düzenlemeye Dön' : '👁️ Canlı Önizle';
+        }
+        if (splitBtn) {
+          splitBtn.style.display = inEditor ? 'inline-flex' : 'none';
+          const isSplit = document.body.classList.contains('hv-preview-split');
+          splitBtn.classList.toggle('active', isSplit);
+        }
+        if (openPageBtn) {
+          if (inEditor && slug) {
+            const status = getSelectedStatusFromEditor();
+            openPageBtn.style.display = 'inline-flex';
+            if (status === 'Taslak') {
+              openPageBtn.href = '/taslak/' + encodeURIComponent(slug) + '/';
+              openPageBtn.textContent = '🔗 Taslak Linkini Aç';
+              openPageBtn.title = 'Kayıtlı taslağı gerçek sitede aç (/taslak/' + slug + '/)';
+            } else {
+              openPageBtn.href = '/haber/' + encodeURIComponent(slug) + '/';
+              openPageBtn.textContent = '🔗 Sitede Gör';
+              openPageBtn.title = 'Yayındaki haberi gerçek sitede aç (/haber/' + slug + '/)';
+            }
+          } else {
+            openPageBtn.style.display = 'none';
+          }
+        }
+      }
+
+      window.addEventListener('hashchange', syncToolbarState);
+
+      // 7. DOM Observer: Editör açıldığında alanlara yardımcı CSS sınıflarını ekler (SplitPane ve NoPreview uyumlu)
       function tagEditorFields() {
-        const outerPane = document.querySelector('div[class*="e1nx103k2"]');
+        ensureCmsToolbar();
+
+        const outerPane = document.querySelector('.SplitPane > .Pane1 > div') || document.querySelector('div[class*="e1nx103k2"]');
         if (outerPane && !outerPane.classList.contains('hepsiveri-outer-pane')) {
           outerPane.classList.add('hepsiveri-outer-pane');
         }
 
-        const innerContainer = document.querySelector('div[class*="e11hw0lx4"]');
+        // Başlık etiketinden hareketle gerçek alan kapsayıcısını kesin olarak bul
+        let innerContainer = document.querySelector('div[class*="e11hw0lx4"]');
+        if (!innerContainer) {
+          const titleLabel = document.querySelector('label[for^="title-field-"]');
+          if (titleLabel) {
+            let cur = titleLabel;
+            while (cur && cur.parentElement) {
+              if (cur.parentElement.querySelectorAll(':scope > div label[for*="-field-"]').length >= 3) {
+                innerContainer = cur.parentElement;
+                break;
+              }
+              cur = cur.parentElement;
+            }
+          }
+        }
+
         if (innerContainer) {
           if (!innerContainer.classList.contains('hepsiveri-wordpress-grid')) {
             innerContainer.classList.add('hepsiveri-wordpress-grid');
@@ -510,6 +1065,7 @@
       }
 
       // DOM değişikliklerini izle
+      ensureCmsToolbar();
       const observer = new MutationObserver(() => {
         tagEditorFields();
       });

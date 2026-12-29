@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import { getReadingTime } from '../utils/readTime';
 import authorsData from '../data/authors.json';
 
-type Props = CollectionEntry<'blog'>['data'] & { body?: string; postSlug?: string };
+type Props = CollectionEntry<'blog'>['data'] & { body?: string; postSlug?: string; isDraftPreview?: boolean };
 
 const {
 	title,
@@ -24,9 +24,13 @@ const {
 	readTime,
 	datasetUrl,
 	tags = [],
+	status = "Yayında",
 	body,
-	postSlug = ''
+	postSlug = '',
+	isDraftPreview = false
 } = Astro.props;
+
+const isDraft = isDraftPreview || status === 'Taslak';
 
 const displayReadTime = getReadingTime(body, readTime);
 
@@ -136,7 +140,8 @@ const effectiveCaption = heroImageCaption || (isNewPost ? `${title} / Fotoğraf:
 
 <html lang="tr">
 	<head>
-		<BaseHead title={`${title} | HepsiVeri`} description={description} image={heroImage} isArticle={true} pubDate={pubDate} updatedDate={updatedDate} author={authorDisplayName} category={category} tags={tags} />
+		<BaseHead title={`${isDraft ? '[TASLAK] ' : ''}${title} | HepsiVeri`} description={description} image={heroImage} isArticle={!isDraft} pubDate={pubDate} updatedDate={updatedDate} author={authorDisplayName} category={category} tags={tags} noindex={isDraft} />
+		{!isDraft && (
 		<script type="application/ld+json" set:html={JSON.stringify({
 			"@context": "https://schema.org",
 			"@type": "NewsArticle",
@@ -175,7 +180,75 @@ const effectiveCaption = heroImageCaption || (isNewPost ? `${title} / Fotoğraf:
 			"isAccessibleForFree": true,
 			"keywords": tags && tags.length > 0 ? tags.join(", ") : category
 		})} />
+		)}
 		<style>
+			/* Draft Preview Top Banner */
+			.draft-preview-banner {
+				background: linear-gradient(90deg, #78350f 0%, #92400e 50%, #78350f 100%);
+				color: #fef3c7;
+				border-bottom: 2px solid #f59e0b;
+				padding: 0.7rem 1.25rem;
+				font-size: 0.88rem;
+				position: relative;
+				z-index: 200;
+			}
+			.draft-preview-inner {
+				max-width: 1240px;
+				margin: 0 auto;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+			}
+			.draft-preview-info {
+				display: flex;
+				align-items: center;
+				gap: 0.65rem;
+				flex-wrap: wrap;
+			}
+			.draft-pill {
+				background: #f59e0b;
+				color: #1c1917;
+				font-weight: 800;
+				font-size: 0.72rem;
+				letter-spacing: 0.06em;
+				padding: 0.22rem 0.6rem;
+				border-radius: 999px;
+				text-transform: uppercase;
+			}
+			.draft-preview-actions {
+				display: flex;
+				align-items: center;
+				gap: 0.5rem;
+				flex-wrap: wrap;
+			}
+			.draft-banner-btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.35rem;
+				padding: 0.32rem 0.75rem;
+				border-radius: 6px;
+				font-size: 0.8rem;
+				font-weight: 700;
+				text-decoration: none;
+				transition: all 0.15s ease;
+			}
+			.draft-banner-btn.primary {
+				background: #ffffff;
+				color: #78350f;
+			}
+			.draft-banner-btn.primary:hover {
+				background: #fef3c7;
+			}
+			.draft-banner-btn.secondary {
+				background: rgba(255, 255, 255, 0.14);
+				color: #ffffff;
+				border: 1px solid rgba(255, 255, 255, 0.28);
+			}
+			.draft-banner-btn.secondary:hover {
+				background: rgba(255, 255, 255, 0.24);
+			}
 			/* Sticky Top Mini Reader Bar */
 			.sticky-reader-bar {
 				position: sticky;
@@ -1003,6 +1076,27 @@ const effectiveCaption = heroImageCaption || (isNewPost ? `${title} / Fotoğraf:
 	</head>
 
 	<body>
+		{isDraft && (
+			<div class="draft-preview-banner" role="status" aria-label="Taslak Önizleme Uyarısı">
+				<div class="draft-preview-inner">
+					<div class="draft-preview-info">
+						<span class="draft-pill">Taslak Önizleme</span>
+						<span>Bu içerik henüz yayınlanmadı. Ana sayfada, kategorilerde ve Google aramalarında görünmez.</span>
+					</div>
+					<div class="draft-preview-actions">
+						{postSlug && (
+							<a href={`/admin/#/collections/blog/entries/${postSlug}`} class="draft-banner-btn primary">
+								✏️ Panelde Düzenle
+							</a>
+						)}
+						<a href="/taslak/" class="draft-banner-btn secondary">
+							📋 Tüm Taslaklar
+						</a>
+					</div>
+				</div>
+			</div>
+		)}
+
 		<!-- Sticky Top Bar -->
 		<aside id="sticky-bar" class="sticky-reader-bar" aria-label="Okuma İlerlemesi">
 			<div class="reader-bar-content">

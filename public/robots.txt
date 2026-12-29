@@ -1,16 +1,19 @@
 User-agent: Googlebot
 Disallow: /admin/
 Disallow: /api/
+Disallow: /taslak/
 Allow: /
 
 User-agent: Googlebot-News
 Disallow: /admin/
 Disallow: /api/
+Disallow: /taslak/
 Allow: /
 
 User-agent: *
 Disallow: /admin/
 Disallow: /api/
+Disallow: /taslak/
 Allow: /
 
 Sitemap: https://hepsiveri.com/sitemap-index.xml

@@ -17,11 +17,12 @@ interface Props {
 	author?: string;
 	category?: string;
 	tags?: string[];
+	noindex?: boolean;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://hepsiveri.com');
 
-const { title, description, image = FallbackImage, isArticle = false, pubDate, updatedDate, author, category, tags = [] } = Astro.props;
+const { title, description, image = FallbackImage, isArticle = false, pubDate, updatedDate, author, category, tags = [], noindex = false } = Astro.props;
 const ogType = isArticle ? 'article' : 'website';
 
 const resolvedImageUrl = typeof image === 'string'
@@ -32,9 +33,9 @@ const resolvedImageUrl = typeof image === 'string'
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<meta name="googlebot-news" content="index, follow" />
+<meta name="robots" content={noindex ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+<meta name="googlebot" content={noindex ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
+<meta name="googlebot-news" content={noindex ? "noindex, nofollow" : "index, follow"} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3" />
 <link rel="icon" href="/favicon.ico?v=3" />
