@@ -299,6 +299,56 @@
         box-sizing: border-box !important;
       }
 
+      /* --- Medya Kütüphanesi Kart İyileştirmeleri (Tam Dosya Adı + Tarih Rozeti) --- */
+      div[class*="CardImageWrapper"] {
+        height: 126px !important;
+        position: relative !important;
+      }
+      img[class*="CardImage"] {
+        height: 124px !important;
+        object-fit: cover !important;
+      }
+      div[class*="CardFileIcon"] {
+        height: 124px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+      }
+      p[class*="CardText"] {
+        margin: 0 !important;
+        padding: 7px 9px 6px 9px !important;
+        font-size: 11.5px !important;
+        font-weight: 600 !important;
+        color: #0f172a !important;
+        line-height: 1.32 !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        max-height: 108px !important;
+        overflow-y: auto !important;
+      }
+      .hv-media-date-badge {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 3px 8px;
+        background: rgba(15, 23, 42, 0.82);
+        color: #f8fafc;
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        pointer-events: none;
+        z-index: 2;
+      }
+      .hv-media-date-badge.is-new {
+        background: rgba(31, 154, 119, 0.92);
+        color: #ffffff;
+      }
+
       /* Responsive Düzen: 1024px altında doğal akışa dön */
       @media (max-width: 1024px) {
         div[class*="e11hw0lx4"],
@@ -348,82 +398,163 @@
         });
       }
 
-      // Medya Dosyalarını Tarihe Göre Sıralama Sistemi (En Yeni En Üstte)
+      // Medya Dosyalarını Tarihe Göre Sıralama ve Tarih Gösterimi Sistemi (En Yeni En Üstte)
+      window.__hvMediaManifest = {};
+      window.__hvLocalMediaDates = {};
+      window.__hvManifestMaxTime = 0;
+
+      function hvGetMediaDateInfo(fileName) {
+        if (!fileName) return { time: 0, label: '', isNew: false };
+        const cleanName = String(fileName).trim();
+        const localIso = window.__hvLocalMediaDates[cleanName];
+        const manifestIso = window.__hvMediaManifest[cleanName];
+        const rawIso = localIso || manifestIso;
+
+        if (rawIso) {
+          const ts = new Date(rawIso).getTime();
+          if (!Number.isNaN(ts) && ts > 0) {
+            const label = new Date(ts).toLocaleString('tr-TR', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit'
+            });
+            return { time: ts, label: label, isNew: Boolean(localIso) };
+          }
+        }
+
+        const match = cleanName.match(/(\d{4})[-_](\d{2})[-_](\d{2})/);
+        if (match) {
+          const ts = new Date(`${match[1]}-${match[2]}-${match[3]}T12:00:00+03:00`).getTime();
+          if (!Number.isNaN(ts)) {
+            const label = new Date(ts).toLocaleDateString('tr-TR', {
+              day: '2-digit',
+              month: 'short',
+              year: 'numeric'
+            });
+            return { time: ts, label: label, isNew: false };
+          }
+        }
+
+        // Manifest yüklendiyse ve dosya manifestte yoksa, son derlemeden sonra yeni yüklenmiştir: en üstte tut
+        if (window.__hvManifestMaxTime > 0) {
+          return { time: window.__hvManifestMaxTime + 60000, label: 'Yeni eklendi', isNew: true };
+        }
+        return { time: 0, label: 'Tarih yok', isNew: false };
+      }
+
       (async function initHepsiVeriCMS() {
-        // 1. Medya manifestini (tarih haritasını) yükle
-        let mediaManifest = {};
+        // 1. Medya manifestini (tarih haritasını) önbelleksiz yükle
         try {
-          const resp = await fetch('/admin/media-manifest.json');
+          const resp = await fetch('/admin/media-manifest.json?v=' + Date.now(), { cache: 'no-store' });
           if (resp.ok) {
-            mediaManifest = await resp.json();
+            window.__hvMediaManifest = await resp.json();
+            let maxT = 0;
+            for (const val of Object.values(window.__hvMediaManifest)) {
+              const t = new Date(val).getTime();
+              if (!Number.isNaN(t) && t > maxT) maxT = t;
+            }
+            window.__hvManifestMaxTime = maxT;
           }
         } catch (err) {
           console.warn('Medya manifesti yüklenemedi:', err);
         }
 
         // 2. Tarayıcıda yeni yüklenen dosyaların tarihlerini localStorage'dan al
-        let localMediaDates = {};
         try {
-          localMediaDates = JSON.parse(localStorage.getItem('hepsiveri_media_dates') || '{}');
+          window.__hvLocalMediaDates = JSON.parse(localStorage.getItem('hepsiveri_media_dates') || '{}');
         } catch (e) {}
-
-        function getFileDate(fileName) {
-          if (!fileName) return 0;
-          if (localMediaDates[fileName]) return new Date(localMediaDates[fileName]).getTime();
-          if (mediaManifest[fileName]) return new Date(mediaManifest[fileName]).getTime();
-
-          const match = fileName.match(/(\d{4})[-_](\d{2})[-_](\d{2})/);
-          if (match) {
-            return new Date(`${match[1]}-${match[2]}-${match[3]}`).getTime();
-          }
-          return 0;
-        }
 
         function sortMediaList(files) {
           if (!Array.isArray(files)) return files;
           return files
             .filter(f => f && f.name && !f.name.startsWith('.'))
             .sort((a, b) => {
-              const timeA = getFileDate(a.name);
-              const timeB = getFileDate(b.name);
-              if (timeA !== timeB) {
-                return timeB - timeA;
+              const infoA = hvGetMediaDateInfo(a.name);
+              const infoB = hvGetMediaDateInfo(b.name);
+              if (infoA.time !== infoB.time) {
+                return infoB.time - infoA.time;
               }
-              return (a.name || '').localeCompare(b.name || '');
+              return (a.name || '').localeCompare(b.name || '', 'tr');
             });
         }
 
-        // 3. Desteklenen tüm backend'lerde getMedia ve persistMedia metodlarını sarmala
+        function recordUploadedMedia(fileObj, result) {
+          try {
+            const fname =
+              (result && result.name) ||
+              (fileObj && fileObj.file && fileObj.file.name) ||
+              (fileObj && fileObj.name) ||
+              (fileObj && fileObj.path ? String(fileObj.path).split('/').pop() : null);
+            if (fname) {
+              const nowIso = new Date().toISOString();
+              window.__hvLocalMediaDates[fname] = nowIso;
+              window.__hvMediaManifest[fname] = nowIso;
+              localStorage.setItem('hepsiveri_media_dates', JSON.stringify(window.__hvLocalMediaDates));
+            }
+          } catch (err) {}
+        }
+
+        function wrapBackendPrototype(proto) {
+          if (!proto) return;
+          if (typeof proto.getMedia === 'function' && !proto._hepsiveri_sorted) {
+            const origGetMedia = proto.getMedia;
+            proto.getMedia = async function(...args) {
+              const files = await origGetMedia.apply(this, args);
+              return sortMediaList(files);
+            };
+            proto._hepsiveri_sorted = true;
+          }
+          if (typeof proto.persistMedia === 'function' && !proto._hepsiveri_tracked) {
+            const origPersistMedia = proto.persistMedia;
+            proto.persistMedia = async function(fileObj, ...rest) {
+              const result = await origPersistMedia.apply(this, [fileObj, ...rest]);
+              recordUploadedMedia(fileObj, result);
+              return result;
+            };
+            proto._hepsiveri_tracked = true;
+          }
+        }
+
+        // 3. Decap CMS 3.x getBackend() -> { init, BackendClass } nesnesini doğru şekilde sarmala
         const backendNames = ['proxy', 'github', 'git-gateway', 'gitlab', 'bitbucket', 'test-repo'];
         backendNames.forEach(bName => {
-          const BackendClass = window.CMS && window.CMS.getBackend ? window.CMS.getBackend(bName) : null;
-          if (BackendClass && BackendClass.prototype) {
-            if (BackendClass.prototype.getMedia && !BackendClass.prototype._hepsiveri_sorted) {
-              const origGetMedia = BackendClass.prototype.getMedia;
-              BackendClass.prototype.getMedia = async function(...args) {
-                const files = await origGetMedia.apply(this, args);
-                return sortMediaList(files);
-              };
-              BackendClass.prototype._hepsiveri_sorted = true;
-            }
+          const backendReg = window.CMS && window.CMS.getBackend ? window.CMS.getBackend(bName) : null;
+          if (!backendReg) return;
 
-            if (BackendClass.prototype.persistMedia && !BackendClass.prototype._hepsiveri_tracked) {
-              const origPersistMedia = BackendClass.prototype.persistMedia;
-              BackendClass.prototype.persistMedia = async function(fileObj, ...rest) {
-                const result = await origPersistMedia.apply(this, [fileObj, ...rest]);
-                try {
-                  const fname = (fileObj && fileObj.file && fileObj.file.name) || 
-                                (fileObj && fileObj.name) || 
-                                (result && result.name);
-                  if (fname) {
-                    localMediaDates[fname] = new Date().toISOString();
-                    localStorage.setItem('hepsiveri_media_dates', JSON.stringify(localMediaDates));
-                  }
-                } catch (err) {}
-                return result;
-              };
-              BackendClass.prototype._hepsiveri_tracked = true;
-            }
+          const BackendClass = backendReg.BackendClass || (backendReg.prototype ? backendReg : null);
+          if (BackendClass && BackendClass.prototype) {
+            wrapBackendPrototype(BackendClass.prototype);
+          }
+
+          if (typeof backendReg.init === 'function' && !backendReg._hepsiveri_init_wrapped) {
+            const origInit = backendReg.init;
+            backendReg.init = function(...args) {
+              const instance = origInit.apply(this, args);
+              if (instance) {
+                wrapBackendPrototype(Object.getPrototypeOf(instance));
+                if (typeof instance.getMedia === 'function' && !instance._hepsiveri_sorted) {
+                  const origInstGet = instance.getMedia.bind(instance);
+                  instance.getMedia = async function(...gArgs) {
+                    const files = await origInstGet(...gArgs);
+                    return sortMediaList(files);
+                  };
+                  instance._hepsiveri_sorted = true;
+                }
+                if (typeof instance.persistMedia === 'function' && !instance._hepsiveri_tracked) {
+                  const origInstPersist = instance.persistMedia.bind(instance);
+                  instance.persistMedia = async function(fileObj, ...pRest) {
+                    const result = await origInstPersist(fileObj, ...pRest);
+                    recordUploadedMedia(fileObj, result);
+                    return result;
+                  };
+                  instance._hepsiveri_tracked = true;
+                }
+              }
+              return instance;
+            };
+            backendReg._hepsiveri_init_wrapped = true;
           }
         });
 
@@ -1047,8 +1178,41 @@
         });
       }
 
+      function decorateMediaCards() {
+        const cardTexts = document.querySelectorAll('p[class*="CardText"]');
+        if (!cardTexts.length) return;
+        cardTexts.forEach((p) => {
+          const fileName = (p.textContent || '').trim();
+          if (!fileName) return;
+          const info = hvGetMediaDateInfo(fileName);
+          const tooltip = info.label ? fileName + ' • ' + info.label : fileName;
+          if (p.getAttribute('title') !== tooltip) {
+            p.setAttribute('title', tooltip);
+          }
+
+          const card = p.parentElement;
+          if (!card) return;
+          const imgWrap = card.querySelector('div[class*="CardImageWrapper"]');
+          if (!imgWrap) return;
+
+          let badge = imgWrap.querySelector('.hv-media-date-badge');
+          if (!badge) {
+            badge = document.createElement('div');
+            badge.className = 'hv-media-date-badge';
+            imgWrap.appendChild(badge);
+          }
+          const badgeText = '📅 ' + (info.label || 'Tarih yok');
+          if (badge.getAttribute('data-hv-file') !== fileName || badge.textContent !== badgeText) {
+            badge.setAttribute('data-hv-file', fileName);
+            badge.textContent = badgeText;
+            badge.classList.toggle('is-new', Boolean(info.isNew));
+          }
+        });
+      }
+
       function tagEditorFields() {
         ensureCmsToolbar();
+        decorateMediaCards();
 
         const outerPane = document.querySelector('.SplitPane > .Pane1 > div') || document.querySelector('div[class*="e1nx103k2"]');
         if (outerPane && !outerPane.classList.contains('hepsiveri-outer-pane')) {
@@ -1097,12 +1261,12 @@
         }
       }
 
-      // DOM değişikliklerini izle (araç çubuğu içi değişiklikleri yoksay)
+      // DOM değişikliklerini izle (araç çubuğu ve tarih rozeti içi değişiklikleri yoksay)
       ensureCmsToolbar();
       const observer = new MutationObserver((mutations) => {
         const hasRelevant = mutations.some((m) => {
           const el = m.target && m.target.nodeType === 1 ? m.target : m.target && m.target.parentElement;
-          return !el || !el.closest('#hv-cms-toolbar');
+          return !el || (!el.closest('#hv-cms-toolbar') && !el.closest('.hv-media-date-badge'));
         });
         if (hasRelevant) {
           scheduleTagEditorFields();
