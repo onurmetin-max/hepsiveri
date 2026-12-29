@@ -8,7 +8,7 @@ heroImage: /uploads/meclistesariceket.png
 heroImageCaption: Yapay zeka ile oluşturulmuş görsel.
 status: Yayında
 pubDate: 2026-12-29 10:00
-category: Veri Haberciliği
+category: Demokrasi
 author: Onur Metin
 ---
 
