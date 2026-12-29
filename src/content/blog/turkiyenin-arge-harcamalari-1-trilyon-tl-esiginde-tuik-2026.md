@@ -1,8 +1,9 @@
 ---
 title: "TÜİK araştırması: Türkiye'nin Ar-Ge harcamaları 1 trilyon TL eşiğinde -
   Payı %1,55'e çıktı"
-description: 2025’te Ar-Ge personelinin tam zaman eşdeğeri (TZE) 317 bin 982’ye
-  ulaştı. Toplam TZE’nin yüzde 34,1’i kadınlara aitti.
+description: Türkiye’nin Ar-Ge harcaması 2025’te 980 milyar TL’yi aştı.
+  Harcamanın yüzde 65’ini şirketler yaptı. Ar-Ge personelinin tam zaman eşdeğeri
+  317 bin 982’ye ulaştı. Toplam TZE’nin yüzde 34,1’i kadınlara aitti.
 tags:
   - Ar-Ge
   - TÜİK
@@ -30,6 +31,8 @@ Türkiye'nin toplam ekonomik büyüklüğü olan 63,2 trilyon TL'lik GSYH havuzu
 
 Harcamaların mali büyüklüğü kadar, bu bütçenin hangi sektörler tarafından yürütüldüğü ve finanse edildiği de yapısal dönüşümü yansıtıyor.
 
+**Ar-Ge personelinin sektörlere göre payı (TZE, %)**
+
 | Sektör / Alan | Harcama Payı (%) | Finansman Kaynağı Payı (%) | İstihdam Edilen Personel Payı (%) |
 | :--- | :---: | :---: | :---: |
 | **Mali ve Mali Olmayan Şirketler (Özel Sektör)** | **%65,0** | **%52,5** | **%67,9** |
@@ -56,15 +59,15 @@ Ar-Ge harcama kalemleri türlerine göre ayrıldığında, bütçenin en ağırl
 * **Diğer cari harcamalar (hammadde, yazılım, lisans, test vb.):** Yüzde 29,8
 * **Sabit sermaye yatırımları (cihaz, makine ve teçhizat):** Yüzde 11,4
 
-## 318 bin kişilik Ar-Ge ordusu: Kadın araştırmacı oranı %34,1
+## Ar-Ge personelinde kadınların payı yüzde 34,1
 
-Türkiye'de tam zaman eşdeğeri (TZE) cinsinden Ar-Ge personeli sayısı **317 bin 982 kişiye** ulaştı. 
+2025’te Ar-Ge personelinin tam zaman eşdeğeri (TZE) 317 bin 982’ye ulaştı. Kişi sayısına göre ise Ar-Ge personelinin yüzde 40,6’sı lisans, yüzde 31’i doktora veya dengi, yüzde 19,4’ü yüksek lisans mezunuydu.
 
 Personelin eğitim seviyesi ve niteliği incelendiğinde, Türkiye'nin yetişmiş beyin gücünün Ar-Ge merkezlerinde yoğunlaştığı görülüyor. Ar-Ge personelinin yüzde 40,6'sı lisans, yüzde 31,0'ı doktora veya dengi, yüzde 19,4'ü ise yüksek lisans derecesine sahip.
 
-### Kadın araştırmacılar üniversitelerde dengede, sanayide geride
+### Kadınların payı yükseköğretimde yüzde 48,1, şirketlerde yüzde 28,2
 
-Kadın Ar-Ge personeli sayısı tam zaman eşdeğeri olarak **108 bin 453 kişiye** ulaştı ve toplam personelin **yüzde 34,1'ini** oluşturdu. Ancak sektörlere göre kadın araştırmacı oranlarında derin bir ayrışma bulunuyor:
+Kadın Ar-Ge personelinin tam zaman eşdeğeri 108 bin 453 oldu. Bu, toplamın yüzde 34,1’ine karşılık geliyor. Kadınların payı yükseköğretimde yüzde 48,1, genel devlet ve kâr amacı gütmeyen kuruluşlarda yüzde 32,2, mali ve mali olmayan şirketlerde yüzde 28,2 oldu.
 
 | Sektör | Kadın Personel Oranı (%) | Erkek Personel Oranı (%) |
 | :--- | :---: | :---: |
@@ -89,4 +92,4 @@ Ar-Ge harcamalarının illere göre dağılımı, Türkiye'nin teknoloji ekosist
 
 * **Veri kaynağı:** Türkiye İstatistik Kurumu (TÜİK) Araştırma-Geliştirme Faaliyetleri Araştırması, 2025/2026 haber bülteni ve veri tabloları.
 * **Kapsam:** OECD Frascati Kılavuzu standartlarına uygun olarak kamu kuruluşları, yükseköğretim kurumları ve ticari sektörde yer alan mali ve mali olmayan şirketler üzerinden derlenmiştir.
-* **Hesaplama:** Personel sayıları Tam Zaman Eşdeğeri (TZE) birimiyle ifade edilmiş olup, bir kişinin tam zamanlı bir yıllık emeği baz alınmıştır.
+* **Hesaplama:** Personelin sektörlere göre dağılımı ve kadın personel oranları tam zaman eşdeğeri (TZE) üzerinden, eğitim oranları ise kişi sayısı üzerinden hesaplanmıştır.
