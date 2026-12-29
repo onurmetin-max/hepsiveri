@@ -1,9 +1,8 @@
 ---
 title: "TÜİK araştırması: Türkiye'nin Ar-Ge harcamaları 1 trilyon TL eşiğinde -
   Payı %1,55'e çıktı"
-description: TÜİK'in son yayımladığı Ar-Ge Faaliyetleri Araştırması'na göre
-  Türkiye'nin Ar-Ge harcaması 980 milyar TL'yi aştı. Harcamaların yüzde 65'ini
-  özel sektör yaparken, 318 bin araştırmacının yüzde 34'ünü kadınlar oluşturdu.
+description: 2025’te Ar-Ge personelinin tam zaman eşdeğeri (TZE) 317 bin 982’ye
+  ulaştı. Toplam TZE’nin yüzde 34,1’i kadınlara aitti.
 tags:
   - Ar-Ge
   - TÜİK
@@ -35,20 +34,24 @@ Harcamaların mali büyüklüğü kadar, bu bütçenin hangi sektörler tarafın
 | :--- | :---: | :---: | :---: |
 | **Mali ve Mali Olmayan Şirketler (Özel Sektör)** | **%65,0** | **%52,5** | **%67,9** |
 | **Yükseköğretim (Üniversiteler)** | %30,3 | %14,1 | %29,0 |
-| **Genel Devlet ve Kâr Amacı Gütmeyen Kuruluşlar** | %4,7 | %31,1 | %3,1 |
+| **Genel Devlet ve Kâr Amacı Gütmeyen Kuruluşlar** | %4,7 | %31,1 | %3 |
 | **Yurt Dışı Kaynaklar** | - | %2,3 | - |
+
+Not: Üstteki tabloda eğitim oranları kişi sayısına göre hesaplanmıştır. 
 
 ## Ar-Ge'nin lokomotifi özel sektör: Harcamaların %65'i şirketlerden
 
 Veriler incelendiğinde, Ar-Ge yatırımlarının üçte ikisinin özel sektör bünyesinde gerçekleştiği görülüyor. Toplam 980,4 milyar TL'lik harcamanın **yüzde 65'i şirketler** tarafından yapıldı. Yükseköğretimin payı yüzde 30,3'te kalırken, genel devlet kurumlarının payı ise yüzde 4,7 oldu.
 
 Şirketlerin Ar-Ge yapısındaki dikkat çekici diğer ayrıntılar şöyle sıralanıyor:
+
 * Şirketler tarafından yapılan harcamaların **yüzde 54,9'u** doğrudan Sanayi ve Teknoloji Bakanlığı tescilli resmi Ar-Ge merkezlerinde gerçekleştirildi.
 * Ar-Ge merkezlerinde yapılan harcamaların **yüzde 89,5'lik** ezici çoğunluğu, 250 ve üzeri çalışanı bulunan büyük ölçekli sanayi ve teknoloji devlerine ait.
 
 ## Bütçenin yarısından fazlası personel giderlerine gidiyor
 
 Ar-Ge harcama kalemleri türlerine göre ayrıldığında, bütçenin en ağırlıklı kısmını araştırmacı maaşları ve insan kaynağı maliyetleri oluşturuyor:
+
 * **Personel harcamaları:** Toplam bütçenin **yüzde 58,8'i**
 * **Diğer cari harcamalar (hammadde, yazılım, lisans, test vb.):** Yüzde 29,8
 * **Sabit sermaye yatırımları (cihaz, makine ve teçhizat):** Yüzde 11,4
@@ -75,6 +78,7 @@ Kadın Ar-Ge personeli sayısı tam zaman eşdeğeri olarak **108 bin 453 kişiy
 ## Coğrafi dağılım: Harcamanın %60'tan fazlası İstanbul ve Ankara'da
 
 Ar-Ge harcamalarının illere göre dağılımı, Türkiye'nin teknoloji ekosisteminin iki merkezde toplandığını ortaya koyuyor:
+
 * **İstanbul:** Toplam Ar-Ge harcamalarının **yüzde 31,8'ini** tek başına gerçekleştirdi. Ar-Ge personelinin yüzde 32,2'si İstanbul'da görev yapıyor.
 * **Ankara:** Savunma sanayisi ve üniversite teknokentlerinin etkisiyle harcamaların **yüzde 30,0'ını** üstlendi. Personelin yüzde 19,8'i başkentte bulunuyor.
 * **Doğu Marmara Sanayi Kuşağı (Kocaeli, Sakarya, Düzce, Bolu, Yalova):** Yüzde 9,5 pay ile üçüncü sırada yer aldı.
