@@ -5,7 +5,7 @@ description: Türkiye'de 1986 ve sonrasında doğanlar, 2025 yılı sonunda yeti
   milletvekilinden yalnızca 36'sı bu kuşaktan. Meclis'te temsil edilen 15 siyasi
   partinin 10'unda 40 yaş ve altında milletvekili bulunmuyor.
 status: Yayında
-pubDate: 2026-12-30 10:00
+pubDate: 2026-12-29 10:00
 category: Veri Haberciliği
 author: Onur Metin
 ---
