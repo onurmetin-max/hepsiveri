@@ -50,12 +50,15 @@
         display: block !important;
         width: 100% !important;
         max-width: 100% !important;
+        height: 100% !important;
         flex: 1 1 100% !important;
         background: #ffffff !important;
       }
+      body.hv-preview-full .SplitPane > .Pane2 > div,
       body.hv-preview-full .SplitPane > .Pane2 iframe {
         width: 100% !important;
         height: 100% !important;
+        min-height: calc(100vh - 70px) !important;
       }
 
       /* Yan Yana (50/50) Canlı Önizleme Modu */
@@ -832,68 +835,74 @@
 
           const HepsiVeriPreview = window.createClass({
             render: function () {
-              const entry = this.props.entry;
-              const getAsset = this.props.getAsset;
-              const title = entry.getIn(['data', 'title']) || 'Başlıksız Haber';
-              const description = entry.getIn(['data', 'description']) || '';
-              const category = entry.getIn(['data', 'category']) || 'Veri Haberciliği';
-              const author = entry.getIn(['data', 'author']) || 'Onur Metin';
-              const status = entry.getIn(['data', 'status']) || 'Yayında';
-              const pubDate = entry.getIn(['data', 'pubDate']) || '';
-              const heroImage = entry.getIn(['data', 'heroImage']);
-              const heroCaption = entry.getIn(['data', 'heroImageCaption']) || '';
-              const body = entry.getIn(['data', 'body']) || '';
-              const tagsList = entry.getIn(['data', 'tags']);
-              const tags = tagsList && typeof tagsList.toJS === 'function' ? tagsList.toJS() : (Array.isArray(tagsList) ? tagsList : []);
+              try {
+                const entry = this.props.entry;
+                const getAsset = this.props.getAsset;
+                const title = entry.getIn(['data', 'title']) || 'Başlıksız Haber';
+                const description = entry.getIn(['data', 'description']) || '';
+                const category = entry.getIn(['data', 'category']) || 'Veri Haberciliği';
+                const author = entry.getIn(['data', 'author']) || 'Onur Metin';
+                const status = entry.getIn(['data', 'status']) || 'Yayında';
+                const pubDate = entry.getIn(['data', 'pubDate']) || '';
+                const heroImage = entry.getIn(['data', 'heroImage']);
+                const heroCaption = entry.getIn(['data', 'heroImageCaption']) || '';
+                const body = entry.getIn(['data', 'body']) || '';
+                const tagsList = entry.getIn(['data', 'tags']);
+                const tags = tagsList && typeof tagsList.toJS === 'function' ? tagsList.toJS() : (Array.isArray(tagsList) ? tagsList : []);
 
-              const heroAsset = heroImage ? getAsset(heroImage) : null;
-              const heroSrc = heroAsset ? heroAsset.toString() : '';
-              const isDraft = status === 'Taslak';
-              const dateLabel = pubDate ? String(pubDate) : 'Tarih seçilmedi';
-              const words = String(body).trim().split(/\s+/).filter(Boolean).length;
-              const readMins = Math.max(1, Math.round(words / 200));
+                const heroAsset = heroImage ? getAsset(heroImage) : null;
+                const heroSrc = heroAsset ? heroAsset.toString() : '';
+                const isDraft = status === 'Taslak';
+                const dateLabel = pubDate instanceof Date
+                  ? pubDate.toLocaleString('tr-TR')
+                  : (pubDate ? String(pubDate) : 'Tarih seçilmedi');
+                const words = String(body).trim().split(/\s+/).filter(Boolean).length;
+                const readMins = Math.max(1, Math.round(words / 200));
 
-              return window.h('div', {},
-                window.h('div', { className: 'hv-prev-banner ' + (isDraft ? 'draft' : 'live') },
-                  window.h('span', {},
-                    window.h('span', { className: 'hv-prev-pill' }, isDraft ? 'Taslak Canlı Önizleme' : 'Yayında Canlı Önizleme'),
-                    '  ',
-                    isDraft ? 'Henüz yayınlanmadı — yazarken anlık görünümü inceliyorsunuz.' : 'Haberin sitede görünecek canlı önizlemesi.'
-                  ),
-                  window.h('span', { style: { opacity: 0.85, fontSize: '12px' } }, 'ESC ile düzenlemeye dönebilirsiniz')
-                ),
-                window.h('article', { className: 'hv-prev-wrap' },
-                  window.h('div', { className: 'hv-prev-cat' },
-                    window.h('span', { className: 'hv-prev-dot' }),
-                    window.h('span', {}, category)
-                  ),
-                  window.h('h1', { className: 'hv-prev-title' }, title),
-                  description ? window.h('p', { className: 'hv-prev-desc' }, description) : null,
-                  window.h('div', { className: 'hv-prev-byline' },
-                    window.h('div', {},
-                      window.h('span', { className: 'hv-prev-author' }, author),
-                      window.h('span', { style: { color: '#64748b' } }, ' • HepsiVeri')
+                return window.h('div', {},
+                  window.h('div', { className: 'hv-prev-banner ' + (isDraft ? 'draft' : 'live') },
+                    window.h('span', {},
+                      window.h('span', { className: 'hv-prev-pill' }, isDraft ? 'Taslak Canlı Önizleme' : 'Yayında Canlı Önizleme'),
+                      '  ',
+                      isDraft ? 'Henüz yayınlanmadı - yazarken anlık görünümü inceliyorsunuz.' : 'Haberin sitede görünecek canlı önizlemesi.'
                     ),
-                    window.h('div', { className: 'hv-prev-meta' },
-                      window.h('span', { className: 'hv-prev-badge' }, '📅 ' + dateLabel),
-                      window.h('span', { className: 'hv-prev-badge' }, '⏱️ ~' + readMins + ' dk okuma')
-                    )
+                    window.h('span', { style: { opacity: 0.85, fontSize: '12px' } }, 'ESC ile düzenlemeye dönebilirsiniz')
                   ),
-                  heroSrc ? window.h('figure', { className: 'hv-prev-hero' },
-                    window.h('img', { src: heroSrc, alt: heroCaption || title }),
-                    window.h('figcaption', {}, heroCaption || (title + ' / Fotoğraf: HepsiVeri Arşivi'))
-                  ) : null,
-                  window.h('div', {
-                    className: 'hv-prev-body',
-                    dangerouslySetInnerHTML: { __html: renderBodyMarkdown(body) }
-                  }),
-                  tags && tags.length > 0 ? window.h('div', { className: 'hv-prev-tags' },
-                    tags.map(function (t, i) {
-                      return window.h('span', { key: i, className: 'hv-prev-tag' }, '#' + t);
-                    })
-                  ) : null
-                )
-              );
+                  window.h('article', { className: 'hv-prev-wrap' },
+                    window.h('div', { className: 'hv-prev-cat' },
+                      window.h('span', { className: 'hv-prev-dot' }),
+                      window.h('span', {}, category)
+                    ),
+                    window.h('h1', { className: 'hv-prev-title' }, title),
+                    description ? window.h('p', { className: 'hv-prev-desc' }, description) : null,
+                    window.h('div', { className: 'hv-prev-byline' },
+                      window.h('div', {},
+                        window.h('span', { className: 'hv-prev-author' }, author),
+                        window.h('span', { style: { color: '#64748b' } }, ' • HepsiVeri')
+                      ),
+                      window.h('div', { className: 'hv-prev-meta' },
+                        window.h('span', { className: 'hv-prev-badge' }, '📅 ' + dateLabel),
+                        window.h('span', { className: 'hv-prev-badge' }, '⏱️ ~' + readMins + ' dk okuma')
+                      )
+                    ),
+                    heroSrc ? window.h('figure', { className: 'hv-prev-hero' },
+                      window.h('img', { src: heroSrc, alt: heroCaption || title }),
+                      window.h('figcaption', {}, heroCaption || (title + ' / Fotoğraf: HepsiVeri Arşivi'))
+                    ) : null,
+                    window.h('div', {
+                      className: 'hv-prev-body',
+                      dangerouslySetInnerHTML: { __html: renderBodyMarkdown(body) }
+                    }),
+                    tags && tags.length > 0 ? window.h('div', { className: 'hv-prev-tags' },
+                      tags.map(function (t, i) {
+                        return window.h('span', { key: i, className: 'hv-prev-tag' }, '#' + t);
+                      })
+                    ) : null
+                  )
+                );
+              } catch (err) {
+                return window.h('div', { style: { padding: '24px', color: '#b91c1c' } }, 'Önizleme yüklenirken hata oluştu: ' + String(err));
+              }
             }
           });
 
@@ -968,6 +977,18 @@
         syncToolbarState();
       }
 
+      function setTextIfChanged(el, text) {
+        if (el && el.textContent !== text) {
+          el.textContent = text;
+        }
+      }
+
+      function setDisplayIfChanged(el, val) {
+        if (el && el.style.display !== val) {
+          el.style.display = val;
+        }
+      }
+
       function syncToolbarState() {
         const bar = document.getElementById('hv-cms-toolbar');
         if (!bar) return;
@@ -982,38 +1003,50 @@
         }
 
         if (fullBtn) {
-          fullBtn.style.display = inEditor ? 'inline-flex' : 'none';
+          setDisplayIfChanged(fullBtn, inEditor ? 'inline-flex' : 'none');
           const isFull = document.body.classList.contains('hv-preview-full');
           fullBtn.classList.toggle('active', isFull);
-          fullBtn.textContent = isFull ? '✏️ Düzenlemeye Dön' : '👁️ Canlı Önizle';
+          setTextIfChanged(fullBtn, isFull ? '✏️ Düzenlemeye Dön' : '👁️ Canlı Önizle');
         }
         if (splitBtn) {
-          splitBtn.style.display = inEditor ? 'inline-flex' : 'none';
+          setDisplayIfChanged(splitBtn, inEditor ? 'inline-flex' : 'none');
           const isSplit = document.body.classList.contains('hv-preview-split');
           splitBtn.classList.toggle('active', isSplit);
         }
         if (openPageBtn) {
           if (inEditor && slug) {
             const status = getSelectedStatusFromEditor();
-            openPageBtn.style.display = 'inline-flex';
+            setDisplayIfChanged(openPageBtn, 'inline-flex');
             if (status === 'Taslak') {
-              openPageBtn.href = '/taslak/' + encodeURIComponent(slug) + '/';
-              openPageBtn.textContent = '🔗 Taslak Linkini Aç';
+              const targetHref = '/taslak/' + encodeURIComponent(slug) + '/';
+              if (openPageBtn.getAttribute('href') !== targetHref) openPageBtn.setAttribute('href', targetHref);
+              setTextIfChanged(openPageBtn, '🔗 Taslak Linkini Aç');
               openPageBtn.title = 'Kayıtlı taslağı gerçek sitede aç (/taslak/' + slug + '/)';
             } else {
-              openPageBtn.href = '/haber/' + encodeURIComponent(slug) + '/';
-              openPageBtn.textContent = '🔗 Sitede Gör';
+              const targetHref = '/haber/' + encodeURIComponent(slug) + '/';
+              if (openPageBtn.getAttribute('href') !== targetHref) openPageBtn.setAttribute('href', targetHref);
+              setTextIfChanged(openPageBtn, '🔗 Sitede Gör');
               openPageBtn.title = 'Yayındaki haberi gerçek sitede aç (/haber/' + slug + '/)';
             }
           } else {
-            openPageBtn.style.display = 'none';
+            setDisplayIfChanged(openPageBtn, 'none');
           }
         }
       }
 
       window.addEventListener('hashchange', syncToolbarState);
 
-      // 7. DOM Observer: Editör açıldığında alanlara yardımcı CSS sınıflarını ekler (SplitPane ve NoPreview uyumlu)
+      // 7. DOM Observer: Editör açıldığında alanlara yardımcı CSS sınıflarını ekler (sonsuz döngü korumalı + rAF debounced)
+      let hvTagScheduled = false;
+      function scheduleTagEditorFields() {
+        if (hvTagScheduled) return;
+        hvTagScheduled = true;
+        requestAnimationFrame(() => {
+          hvTagScheduled = false;
+          tagEditorFields();
+        });
+      }
+
       function tagEditorFields() {
         ensureCmsToolbar();
 
@@ -1064,10 +1097,16 @@
         }
       }
 
-      // DOM değişikliklerini izle
+      // DOM değişikliklerini izle (araç çubuğu içi değişiklikleri yoksay)
       ensureCmsToolbar();
-      const observer = new MutationObserver(() => {
-        tagEditorFields();
+      const observer = new MutationObserver((mutations) => {
+        const hasRelevant = mutations.some((m) => {
+          const el = m.target && m.target.nodeType === 1 ? m.target : m.target && m.target.parentElement;
+          return !el || !el.closest('#hv-cms-toolbar');
+        });
+        if (hasRelevant) {
+          scheduleTagEditorFields();
+        }
       });
       observer.observe(document.body, { childList: true, subtree: true });
     </script>
