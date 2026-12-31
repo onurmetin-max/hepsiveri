@@ -1,0 +1,102 @@
+<!-- Inert in <head>. The first-party script mounts the panel and footer control
+     after parsing, including on /link/ which uses a different footer. -->
+<template id="hv-consent-ui">
+	<button type="button" id="hv-consent-settings" aria-controls="hv-consent-panel" aria-expanded="false">
+		Çerez tercihleri
+	</button>
+	<aside id="hv-consent-panel" hidden tabindex="-1" aria-labelledby="hv-consent-title" aria-describedby="hv-consent-copy">
+		<button type="button" id="hv-consent-close" aria-label="Kapat">×</button>
+		<h2 id="hv-consent-title">İstatistik çerezleri</h2>
+		<p>
+			<span id="hv-consent-copy">İzin verirseniz hangi içeriklerin ne kadar okunduğunu ölçmek için Google Analytics çerezlerini kullanırız. Google, ziyaret verilerinizi yurt dışında işleyebilir. Reddetseniz de tüm içerikleri okuyabilirsiniz.</span>
+			<a href="/cerez-politikasi/" id="hv-consent-details">Çerez politikası</a> ·
+			<a href="/kisisel-verilerin-korunmasi-hakkinda-aydinlatma-metni-kvkk/" id="hv-consent-notice">Aydınlatma metni</a>
+		</p>
+		<p id="hv-consent-status" role="status"></p>
+		<div class="hv-consent-actions">
+			<button type="button" id="hv-consent-reject">Reddet</button>
+			<button type="button" id="hv-consent-accept">Kabul et</button>
+		</div>
+	</aside>
+</template>
+<script is:inline defer src="/analytics-consent.js?v=1"></script>
+
+<style>
+	#hv-consent-settings {
+		display: block;
+		margin: 0 auto;
+		padding: .45rem 0;
+		border: none;
+		background: transparent;
+		font: inherit;
+		font-weight: 600;
+		color: #065f46;
+		text-decoration: underline;
+		text-underline-offset: .2em;
+		cursor: pointer;
+	}
+	:global(.footer-bottom-inner) #hv-consent-settings {
+		color: #e2e8f0;
+		margin: 0;
+	}
+	#hv-consent-panel {
+		position: fixed;
+		inset: auto 0 max(12px, env(safe-area-inset-bottom)) 0;
+		z-index: 8000;
+		margin: auto;
+		width: min(39rem, calc(100% - 24px));
+		max-height: calc(100dvh - 36px);
+		overflow: auto;
+		border: 1px solid var(--border-subtle);
+		border-top: 4px solid var(--brand-green);
+		border-radius: var(--radius-md);
+		background: var(--bg-surface);
+		color: var(--text-secondary);
+		box-shadow: 0 6px 36px #0f172a33;
+		padding: 1.1rem 1.25rem;
+		font: 0.94rem/1.55 var(--font-sans);
+		text-align: left;
+	}
+	#hv-consent-panel h2 {
+		margin: 0 2rem .45rem 0;
+		font-size: 1.2rem;
+	}
+	#hv-consent-panel p { margin: 0 0 .8rem; }
+	#hv-consent-status:empty { display: none; }
+	#hv-consent-panel a { color: #065f46; text-decoration: underline; }
+	#hv-consent-panel button {
+		font: inherit;
+		font-weight: 600;
+		min-height: 44px;
+		cursor: pointer;
+	}
+	#hv-consent-close {
+		position: absolute;
+		right: .35rem;
+		top: .25rem;
+		width: 44px;
+		font-size: 1.45rem !important;
+		color: var(--text-secondary);
+		background: transparent;
+		border: none;
+	}
+	.hv-consent-actions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: .65rem;
+	}
+	.hv-consent-actions button {
+		border: 1px solid #065f46;
+		border-radius: var(--radius-sm);
+		background: #fff;
+		color: #065f46;
+		padding: .5rem;
+		overflow-wrap: anywhere;
+	}
+	.hv-consent-actions button:hover { background: #ecfdf5; }
+	#hv-consent-settings:focus-visible,
+	#hv-consent-panel :focus-visible { outline: 3px solid #0d9488; outline-offset: 2px; }
+	@media print {
+		#hv-consent-panel, #hv-consent-settings { display: none; }
+	}
+</style>
