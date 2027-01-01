@@ -455,15 +455,20 @@ const effectiveCaption = heroImageCaption || (isNewPost ? `${title} / Fotoğraf:
 			.article-content h4 {
 				scroll-margin-top: 90px;
 			}
-			.article-content figure {
+			.article-content :global(figure) {
 				margin: 2rem 0;
 			}
-			.article-content img {
+			.article-content :global(img) {
+				display: block;
 				max-width: 100%;
 				height: auto;
 				border-radius: var(--radius-sm);
+				margin: 1.5rem 0;
 			}
-			.article-content figcaption {
+			.article-content :global(img[src=""]) {
+				display: none;
+			}
+			.article-content :global(figcaption) {
 				font-size: 0.82rem;
 				color: var(--text-muted);
 				margin-top: 0.5rem;

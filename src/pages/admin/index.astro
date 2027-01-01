@@ -891,10 +891,14 @@
               border-radius: 0 8px 8px 0;
             }
             .hv-prev-body img {
+              display: block;
               max-width: 100%;
               height: auto;
               border-radius: 8px;
-              margin: 16px 0;
+              margin: 20px 0;
+            }
+            .hv-prev-body img[src=""] {
+              display: none;
             }
             .hv-prev-body table {
               width: 100%;
@@ -946,13 +950,30 @@
           `;
           window.CMS.registerPreviewStyle(previewStyles, { raw: true });
 
-          function renderBodyMarkdown(rawBody) {
+          function renderBodyMarkdown(rawBody, getAsset) {
             if (!rawBody) return '<p style="color:#94a3b8;font-style:italic;">Haber metni henüz yazılmadı...</p>';
             let html = rawBody;
             if (window.marked && typeof window.marked.parse === 'function') {
               try {
                 html = window.marked.parse(rawBody, { gfm: true, breaks: false });
               } catch (e) {}
+            }
+            // Yeni yüklenen (henüz Cloudflare'a yansımamış) gövde görsellerini Decap CMS getAsset() üzerinden canlı çöz
+            if (typeof getAsset === 'function') {
+              html = html.replace(/<img([^>]*?)src="([^"]*)"([^>]*?)>/gi, function (full, pre, src, post) {
+                const cleanSrc = (src || '').trim();
+                if (!cleanSrc) return '';
+                if (!/^https?:\/\//i.test(cleanSrc) && !cleanSrc.startsWith('data:') && !cleanSrc.startsWith('blob:')) {
+                  try {
+                    const asset = getAsset(cleanSrc);
+                    const resolved = asset ? asset.toString() : cleanSrc;
+                    if (resolved) {
+                      return '<img' + pre + 'src="' + resolved + '"' + post + '>';
+                    }
+                  } catch (e) {}
+                }
+                return full;
+              });
             }
             // Flourish embed etiketlerini önizlemede canlı iframe olarak göster
             html = html.replace(
@@ -1022,7 +1043,7 @@
                     ) : null,
                     window.h('div', {
                       className: 'hv-prev-body',
-                      dangerouslySetInnerHTML: { __html: renderBodyMarkdown(body) }
+                      dangerouslySetInnerHTML: { __html: renderBodyMarkdown(body, getAsset) }
                     }),
                     tags && tags.length > 0 ? window.h('div', { className: 'hv-prev-tags' },
                       tags.map(function (t, i) {
