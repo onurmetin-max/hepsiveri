@@ -4,8 +4,9 @@ description: New York Times iki yıl arayla sessiz lüksün gerileyeceğini öng
   HepsiVeri, geçmiş yıllardan altı tahmini inceledi. İkisini veriler destekledi,
   ikisi kısmen karşılık buldu, ikisi doğrulanamadı.
 heroImage: /uploads/monika-borys-vznty-djtik-unsplash.jpg
+heroImageCaption: Unsplash
 status: Yayında
-pubDate: 2027-01-02 10:00
+pubDate: 2027-01-01 10:00
 category: Veri Haberciliği
 author: Onur Metin
 ---
