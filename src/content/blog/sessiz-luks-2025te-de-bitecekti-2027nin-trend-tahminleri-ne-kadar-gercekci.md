@@ -45,6 +45,8 @@ Aksesuarlar ilgi gördü. Peki sade lüks ürünler pazar payı kaybetti mi? İk
 
 Türkiye’de de Google Trends’te “protein” aramalarının yıllık ortalama endeksi 2022’den 2026’ya yüzde 32,3 arttı. “Lifli gıdalar” aramalarında benzer bir yükseliş görülmedi.
 
+2026’da Türkiye’de ‘protein’ için yıllık ortalama Google Trends puanı 61,90, ‘lifli gıdalar’ için 1,00 oldu. Yani aynı karşılaştırmada ‘protein’in ortalama arama ilgisi puanı yaklaşık 62 kat daha yüksekti.
+
 <div class="hepsiveri-html-embed">
 <figure lang="tr" class="hv27t2" style="box-sizing:border-box;display:block;float:none;width:100%;max-width:820px;margin:24px auto;padding:clamp(10px,3.6%,30px);border:1px solid #d8e3e1;border-top:5px solid #006a60;background:#fff;color:#152f39;font:normal 16px/1.45 Inter,Arial,sans-serif;text-align:left;letter-spacing:normal;font-variant-numeric:tabular-nums;container-type:inline-size">
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:12px;letter-spacing:1.2px;font-weight:700;color:#006a60"><span>TÜRKİYE / ARAMALAR</span><span>2022-2026</span>
